@@ -553,6 +553,27 @@ nav.main a.nav-trial{color:#fff;background:var(--red);border-radius:99px;padding
 @media(max-width:1400px){.btn-hd{display:none}}
 
 .hero-sched{display:inline-block;margin-top:14px;color:#F2C879;font-weight:700;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+
+.programs{background:#FBF7F0;padding:96px 0}
+.pg-info{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.pg-info div{background:#fff;border-radius:18px;padding:18px 20px;font-size:17px;font-weight:700}
+.pg-info b{display:block;font-size:13px;color:var(--red);margin-bottom:4px}
+.pg-info small{display:block;font-weight:400;font-size:13px;color:var(--muted);margin-top:4px}
+.pg-group{margin-top:40px}
+.pg-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.pg-head h3{margin:0;font-size:24px}
+.pg-head p{margin:0;color:var(--muted);font-size:15px}
+.pg-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pg-card{background:#fff;border-radius:20px;padding:22px;border-top:5px solid var(--navy);box-shadow:0 6px 18px rgba(26,35,66,.06)}
+.pg-card.c-eng{border-color:#2C64C8}.pg-card.c-pe{border-color:#0E9E58}.pg-card.c-th{border-color:#8A4FD8}
+.pg-card h4{margin:0 0 10px;font-size:19px}
+.pg-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.pg-meta span{background:#F4EFE6;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
+.pg-card p{margin:0;font-size:15px;line-height:1.6;color:#4A5372}
+.pg-table-wrap{margin-top:40px;background:#fff;border-radius:22px;padding:26px}
+.pg-table-wrap h4{margin:0 0 14px;font-size:19px}
+.pg-table-wrap h4 small{font-weight:400;color:var(--muted);font-size:14px}
+@media(max-width:900px){.pg-info,.pg-grid{grid-template-columns:1fr}.programs{padding:70px 0}}
 </style>
 </head>
 <body>
@@ -571,6 +592,7 @@ nav.main a.nav-trial{color:#fff;background:var(--red);border-radius:99px;padding
     <nav class="main" id="nav" aria-label="주요 메뉴">
       <a href="#about">학원 소개</a>
       <span class="orgs-nav"><a class="org-tab c-blue" href="#academy">어학원</a><a class="org-tab c-green" href="#afterschool">방과후학원</a><a class="org-tab c-purple" href="#coaching">학습코칭연구소</a></span>
+      <a href="#programs">프로그램</a>
       <a href="#space">공간</a>
       <a href="#seminar">설명회 일정</a>
       <a class="nav-trial" href="https://forms.gle/m63ZxYksQfVghmNS9" target="_blank" rel="noopener">시범수업 신청</a>
@@ -789,6 +811,40 @@ nav.main a.nav-trial{color:#fff;background:var(--red);border-radius:99px;padding
           <li>유아·아동·청소년의 성장과 부모-자녀 관계 지원</li>
         </ul>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programs">
+  <div class="wrap">
+    <span class="eyebrow" style="color:var(--red)">프로그램 안내</span>
+    <h2 class="display">우리 아이에게 맞는 수업을 골라 보세요</h2>
+    <p class="lead2">다양한 교육환경을 고루 경험하며 아이가 좋아하고 잘하는 것을 찾아요. 과목별로 골라 들을 수 있어요.</p>
+    <div class="pg-info">
+      <div><b>운영시간</b>오후 1:30 ~ 7:30<small>초등 집중 1:30~3:30 · 초등+유치부 3:30~7:30</small></div>
+      <div><b>모집 대상</b>2027년 기준 4세 ~ 초3</div>
+      <div><b>입학 절차</b>설명회·시범수업 ▶ 상담 ▶ 입학<small>월중 입학 가능(일할 계산)</small></div>
+    </div>
+    <div class="pg-group"><div class="pg-head"><h3>🌍 영어</h3><p>어학원 교실 · CBI·TBL·IB 방식으로 "쓰는 영어"를 배워요</p></div><div class="pg-grid"><div class="pg-card c-eng"><h4>링스 뮤지컬 영어</h4><div class="pg-meta"><span>👧 5~7세</span><span>📅 월 · 화 · 금</span></div><p>노래와 뮤지컬 장면으로 영어 표현을 듣고 따라 하며 자연스럽게 익혀요.</p></div><div class="pg-card c-eng"><h4>PYP 리딩 (Agents Reading)</h4><div class="pg-meta"><span>👧 5~7세</span><span>📅 화 · 목 · 금</span></div><p>IB PYP 방식의 탐구 질문으로 영어책을 읽고, 생각을 말과 글로 표현해요.</p></div><div class="pg-card c-eng"><h4>K-English</h4><div class="pg-meta"><span>👧 5 · 6 · 7세</span></div><p>파닉스, 노래로 배우는 영어, Sight Word로 읽기의 기초를 다져요.</p></div><div class="pg-card c-eng"><h4>Pre-IB → PYP</h4><div class="pg-meta"><span>👧 6~7세 → 초3</span></div><p>CBI(내용 중심)·TBL(과제 중심)로 교과와 생활 속 영어를 배우고, 초등 IB-PYP 과정으로 이어져요.</p></div></div></div>
+    <div class="pg-group"><div class="pg-head"><h3>⚽ 영어 신체활동</h3><p>코넬 홀(강당) · 모든 수업을 영어로 진행해요</p></div><div class="pg-grid"><div class="pg-card c-pe"><h4>영어 댄스</h4><div class="pg-meta"><span>👧 6~7세 · 초1~3</span><span>📅 월</span></div><p>영어 노래에 맞춰 리듬을 타며 표현력과 무대 자신감을 키워요.</p></div><div class="pg-card c-pe"><h4>영어 리듬트레이닝</h4><div class="pg-meta"><span>👧 초1~3 (시범수업은 7세부터)</span><span>📅 화</span></div><p>박자와 움직임으로 협응력·균형감·반응력을 기르는 영어 수업이에요.</p></div><div class="pg-card c-pe"><h4>영어 태권도</h4><div class="pg-meta"><span>👧 6세~초3</span><span>📅 수</span></div><p>구령과 기합까지 영어로! 바른 자세·예절과 기초 체력을 함께 길러요.</p></div><div class="pg-card c-pe"><h4>영어 축구</h4><div class="pg-meta"><span>👧 5~6세</span><span>📅 목</span></div><p>드리블·패스·슈팅을 영어 지시로 배우며 팀워크와 대근육을 키워요.</p></div><div class="pg-card c-pe"><h4>유아체육</h4><div class="pg-meta"><span>👧 5세~초3</span><span>📅 목</span></div><p>다양한 놀이 체육으로 기초 운동 능력과 신체 자신감을 길러요.</p></div></div></div>
+    <div class="pg-group"><div class="pg-head"><h3>🧠 학습 · 사고력</h3><p>방과후 교실 · 수학·국어·발표·코딩</p></div><div class="pg-grid"><div class="pg-card c-th"><h4>대치동 셈수학</h4><div class="pg-meta"><span>👧 5세~초3</span><span>📅 월 · 화 · 목 · 금</span></div><p>수 감각과 연산 원리를 단계별로 익혀 셈에 자신감을 갖게 해요.</p></div><div class="pg-card c-th"><h4>메타국어</h4><div class="pg-meta"><span>👧 5~7세</span><span>📅 화 · 수 · 금</span></div><p>듣고·말하고·읽고·만드는 활동으로 어휘력과 문해력의 바탕을 만들어요.</p></div><div class="pg-card c-th"><h4>맛있는 스피치</h4><div class="pg-meta"><span>👧 5세~초3</span><span>📅 화 · 수</span></div><p>생각을 정리해 친구들 앞에서 또렷하게 말하는 발표력을 키워요.</p></div><div class="pg-card c-th"><h4>플레이팩토</h4><div class="pg-meta"><span>👧 5세~초1</span><span>📅 목</span></div><p>교구와 놀이로 수학적 사고력과 문제 해결력을 길러요.</p></div><div class="pg-card c-th"><h4>키즈플라톤</h4><div class="pg-meta"><span>👧 5~7세</span><span>📅 수</span></div><p>질문하고 토론하며 스스로 생각하는 힘을 키우는 사고력 수업이에요.</p></div><div class="pg-card c-th"><h4>파이보츠 코딩</h4><div class="pg-meta"><span>👧 5세~초3</span><span>📅 화</span></div><p>블록을 조립하고 움직이며 코딩과 논리적 사고를 배워요.</p></div></div></div>
+    <div class="pg-table-wrap">
+      <h4>🗓 신체활동실(코넬 홀) 가오픈 시간표 <small>2027년 1~2월 · 금요일 수업 없음</small></h4>
+      <table class="sm-table">
+        <thead><tr><th>시간</th><th>월</th><th>화</th><th>수</th><th>목</th></tr></thead>
+        <tbody>
+          <tr><td class="d">3:30~4:30</td><td>영어 댄스 1</td><td>영어 리듬트레이닝 1</td><td>태권도 1</td><td>영어 축구 1</td></tr>
+          <tr><td class="d">4:30~5:30</td><td>영어 댄스 2</td><td>영어 리듬트레이닝 2</td><td>태권도 2</td><td>영어 축구 2</td></tr>
+          <tr><td class="d">5:30~6:30</td><td>영어 댄스 3</td><td></td><td>태권도 3</td><td>유아체육 1</td></tr>
+          <tr><td class="d">6:30~7:30</td><td></td><td></td><td>태권도 4</td><td>유아체육 2</td></tr>
+        </tbody>
+      </table>
+      <p class="sm-tip">반별 대상 나이와 시간, 교육비는 입학설명회와 상담에서 자세히 안내해 드려요. 시간표는 상황에 따라 바뀔 수 있어요.</p>
+    </div>
+    <div class="sm-cta">
+      <a class="btn btn-primary" href="https://forms.gle/m63ZxYksQfVghmNS9" target="_blank" rel="noopener">▶ 시범수업 신청하기</a>
+      <a class="btn btn-ghost" href="https://forms.gle/6pBSZUxRZhrYUwCh9" target="_blank" rel="noopener">▶ 입학설명회 예약하기</a>
     </div>
   </div>
 </section>
