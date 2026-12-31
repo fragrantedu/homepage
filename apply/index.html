@@ -117,7 +117,7 @@ body{padding-bottom:84px}}
 <label><span class="lab">결제 방식</span><select id="pay"><option value="">골라 주세요</option><option>카드 결제</option><option>계좌이체</option><option>현금</option><option>기타 (학원과 상담)</option></select></label>
 <label><span class="lab">알레르기·건강상 유의사항 (선택)</span><input id="health" autocomplete="off"></label>
 <label><span class="lab">기타 요청사항 (선택)</span><input id="etc" autocomplete="off"></label></div><p class="warn" id="dobw"></p></div>
-<div class="box"><h3>개인정보 수집·이용 안내</h3><div class="lines">수집 항목: 아이 이름, 생년월일, 성별, 다니는 기관과 반, 맞벌이 여부, 등원 방법, 요일별 하원 방법, 보호자 성함, 연락처, 건강상 유의사항, 형제·자매 이름과 생년월일, 추천인 이름
+<div class="box"><h3>개인정보 수집·이용 안내</h3><div class="lines">수집 항목: 아이 이름, 생년월일, 성별, 다니는 기관과 반, 맞벌이 여부, 등원 방법, 요일별 하원 방법, 보호자 성함, 연락처, 건강상 유의사항, 형제·자매 이름과 생년월일, 추천인 이름, 남겨 주신 의견
 이용 목적: 수강 신청 접수, 반 배정, 시간표 편성, 수업 안내 및 상담, 할인 대상 확인, 수강료 결제 확인
 보유 기간: 수강 종료 후 1년까지 보관 후 파기
 수강 관리와 수강료 청구를 위해 학원관리 프로그램(이코딩)에 등록해 관리합니다.
@@ -125,6 +125,7 @@ body{padding-bottom:84px}}
 <label class="ok"><input type="checkbox" id="c1"><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
 <label class="ok"><input type="checkbox" id="c2"><span>수업 사진·영상을 학부모 공유와 학원 홍보에 활용하는 데 동의합니다. (선택)</span></label>
 <label class="ok"><input type="checkbox" id="c3"><span>신규 강좌·이벤트 등 홍보 문자와 카카오톡을 받는 데 동의합니다. (선택, 언제든 철회 가능)</span></label></div>
+<div class="box"><h3>의견을 남겨 주세요 (선택)</h3><p id="voicep">개원 초기이므로, 애로 사항을 남겨 주시면 반영할 수 있도록 고려하겠습니다.</p><div class="f" style="grid-template-columns:1fr"><textarea id="voice" rows="4" maxlength="1000" aria-label="의견" aria-describedby="voicep"></textarea></div></div>
 <button class="go" id="go">신청 내용 확인하기</button><p class="warn" id="gow" role="alert"></p></section>
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
@@ -143,7 +144,7 @@ const RULE={max:20,cnt2:3,cnt3:10,five:20,org:8,term3:5,term6:10,sib:5,ref:5,
 const CARE={time:'6:30',home:'7:30',
   free:{3:1,4:2,5:3},   /* 주당 등원일수 → 주당 무료 시간 */
   min:3,sat:2,          /* 돌봄·코칭: 주 3일 이상 등원 / 토요일 이벤트 수업: 주 2회 이상 수강 */
-  long:{age:10,days:5,free:10}, /* 예외: 초3이 주5회 등원하면 5:30에 끝나는 날도 5:30~7:30 코칭(하루 2시간), 주 최대 10시간 */
+  later:10,             /* 초3: 5:30에 끝나는 날도 7:30까지 이용하게 할 예정이나, 강의가 더 개설될 때까지 신청을 받지 않습니다 */
   extra:5000,weeks:4,   /* 무료 시간을 넘으면 1시간당 금액 × 한 달 주수. extra:null이면 신청 불가 */
   /* 돌봄·코칭은 6:30에 끝나는 수업(5:30 시작)까지 듣는 날만 신청할 수 있습니다 */
   kinds:a=>a<=6?['care']:a===7?['care','coach']:['coach'],
@@ -176,7 +177,7 @@ let CLASSES=[
 {id:'soc',c:'gym',n:'영어 축구',d:'마이크 선생님과 영어로 하는 축구',price:rep([5,6,7],{1:[E1,0]}),s:[['목','3:30',[5],1,99,0,8],['목','4:30',[6,7],1,99,0,8]]},
 {id:'rhy',c:'gym',n:'영어 리듬트레이닝',d:'쏘니 선생님과 하는 리듬 운동',price:rep([6,7,8,9],{1:[E1,0]}),s:[['화','3:30',[7,8],1,99,0,10],['화','4:30',[6,7],1,99,0,10],['화','5:30',[8,9],1,99,0,12]]},
 /* jan: 1월 금액이 한 달 금액의 몇 %인지, janText: 1월 수업일, note: 학부모님께 보여 줄 안내 */
-{id:'cook',c:'exp',n:'아이쿡요리(영어)',d:'영어로 배우는 주제 요리',jan:50,until:'2027-01-07',janText:'1월은 22일, 29일 두 번',note:'신선한 요리 재료를 준비하려면 2주 전에 주문해야 하므로, 1월은 1월 22일과 1월 29일 두 번만 수업이 진행되고 그에 따라 가격은 절반으로 책정되었습니다.',price:{...rep([6,7],{1:[E1,80000]}),...rep([8,9,10],{1:[E1,68000]})},s:[['금','4:30',[6,7],1,99,0,8],['금','2:30',[8,9],1,99,0,10],['금','3:30',[9,10],1,99,0,10]]},
+{id:'cook',c:'exp',n:'아이쿡요리(영어)',d:'영어로 배우는 주제 요리',jan:50,until:'2027-01-07',janText:'1월은 22일, 29일 두 번',note:'요리 재료는 수업 2주 전에 신청하는 것이 업체의 규칙으로 되어 있어, 1월은 1월 22일과 1월 29일 두 번만 수업이 진행되고 그에 따라 가격은 절반으로 책정되었습니다.',price:{...rep([6,7],{1:[E1,80000]}),...rep([8,9,10],{1:[E1,68000]})},s:[['금','4:30',[6,7],1,99,0,8],['금','2:30',[8,9],1,99,0,10],['금','3:30',[9,10],1,99,0,10]]},
 /* 2월 이후에 여는 수업: 신청받는 시작 월에 2나 3을 넣으면 나타납니다 */
 {id:'dance',c:'gym',n:'영어 방송댄스',d:'지니 선생님과 배우는 K-Pop 댄스',price:rep([6,7,8,9,10],{1:[E1,0]}),s:[['월','4:30',[6],2,99,0,8],['월','5:30',[7],2,99,0,10],['월','3:30',[8,9,10],2,99,0,10]]},
 {id:'ballet',c:'gym',n:'발레',d:'영어로 하는 발레',ages:'추후 안내',soon:'시간 추후 안내',from:3,price:{},s:[]},
@@ -197,7 +198,7 @@ const when=x=>x[0]+' '+x[1]+(x[5]?' (협의)':'');
 /* 1월에 수업 횟수가 적은 과목은 1월 금액만 줄입니다. 2월부터는 한 달 금액입니다. */
 const today=()=>new Date(Date.now()+324e5).toISOString().slice(0,10),md=v=>`${+v.slice(5,7)}월 ${+v.slice(8)}일`;
 /* 1월 신청 마감일이 지난 과목 */
-const ended=(c,S)=>S.start===1&&c.until&&today()>c.until?`${c.n} 1월 신청은 ${md(c.until)}에 마감되었습니다. 수업 2주 전에 재료를 주문해야 하기 때문입니다.`:'';
+const ended=(c,S)=>S.start===1&&c.until&&today()>c.until?`${c.n} 1월 신청은 ${md(c.until)}에 마감되었습니다. 수업 2주 전에 재료를 신청하는 것이 업체의 규칙으로 되어 있습니다.`:'';
 const cut=(c,S)=>S.start===1&&c.jan?c.jan/100:1,janOf=(q,k)=>[Math.round(q[0]*k/10)*10,Math.round(q[1]*k/10)*10];
 const janNote=(c,S)=>cut(c,S)<1&&c.janText?` (${c.janText})`:'';
 const byId=id=>CLASSES.find(c=>c.id===id);
@@ -224,7 +225,7 @@ function calc(S){
   const r1=Math.min(RULE.max,raw),r2=Math.min(RULE.max,raw2),off=(x,t)=>Math.floor(t*x/100/10)*10;
   const P=plan(S),ride=P.filter(x=>x.ride==='bus');
   const cb=comeBus(S),bus=!(ride.length||cb)||!ns?0:RULE.bus[nd]||0;
-  const free=freeOf(S,nd),used=P.reduce((a,x)=>a+x.hrs,0),overH=Math.max(0,used-free),over=overH*(CARE.extra||0)*CARE.weeks;
+  const free=CARE.free[nd]||0,used=P.reduce((a,x)=>a+x.hrs,0),overH=Math.max(0,used-free),over=overH*(CARE.extra||0)*CARE.weeks;
   const d1=off(r1,target1),d2=off(r2,target);
   return{items,nd,ns,cnt,base,base1,cand,extra,raw,raw2,r1,r2,d1,d2,bus,P,ride,cb,free,used,overH,over,first:base1-d1+bus+over,next:base-d2+bus+over,tbd:items.filter(x=>x.ok&&!x.p),part:items.filter(x=>!x.ok)}}
 /* 등원: 유치원·어린이집에서 오는 차량은 차량비에 넣지 않고(하원 편도), 학교나 집에서 오는 차량은 넣습니다(왕복) */
@@ -236,21 +237,19 @@ const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
 function plan(S){const L=DAYS.map(d=>{const ss=Object.entries(S.sel).flatMap(([id,v])=>v.map(i=>({c:byId(id),t:byId(id).s[i][1],d:byId(id).s[i][0]}))).filter(x=>x.d===d).sort((a,b)=>mins(a.t)-mins(b.t));
   if(!ss.length)return null;const end=Math.max(...ss.map(x=>mins(x.t)))+50,care=S.care[d]||null,late=end>mins(CARE.time);
   return{d,ss,end,late,care,full:end+10===mins(CARE.time),home:care?CARE.home:hm(Math.ceil((end-30)/60)*60+30),ride:S.walk[d]?'walk':'bus'}}).filter(Boolean);
-  /* early: 초3 주5회 예외로 5:30부터 코칭을 이용하는 날 */
-  L.forEach(x=>{x.early=isLong(S,L.length)&&x.end+70===mins(CARE.time);x.hrs=x.care?x.early?2:1:0;x.careT=x.early?'5:30~7:30':'6:30~7:30'});return L}
-const isLong=(S,nd)=>S.age===CARE.long.age&&nd===CARE.long.days,freeOf=(S,nd)=>isLong(S,nd)?CARE.long.free:CARE.free[nd]||0;
-const picks=S=>Object.values(S.sel).reduce((a,v)=>a+v.length,0),careOpen=S=>plan(S).length>=CARE.min;
+  L.forEach(x=>{x.hrs=x.care?1:0;x.careT='6:30~7:30'});return L}
+const picks=S=>Object.values(S.sel).reduce((a,v)=>a+v.length,0),careLater=S=>S.age===CARE.later,careOpen=S=>!careLater(S)&&plan(S).length>=CARE.min;
 /* 돌봄·코칭을 신청할 수 없으면 이유를 돌려줍니다 */
 function careWhy(S,d){const P=plan(S),x=P.find(p=>p.d===d);
-  if(!x)return`${d}요일에 듣는 수업이 있어야 신청할 수 있습니다.`;if(x.late)return`${d}요일은 6:30 수업이 있어 신청할 수 없습니다.`;
+  if(careLater(S))return'강의가 더 개설되면 이용하실 수 있습니다.';if(!x)return`${d}요일에 듣는 수업이 있어야 신청할 수 있습니다.`;if(x.late)return`${d}요일은 6:30 수업이 있어 신청할 수 없습니다.`;
   if(P.length<CARE.min)return`일주일에 ${CARE.min}일 이상 등원해야 신청할 수 있습니다.`;
-  if(!x.full&&!x.early)return`그날 6:30에 끝나는 수업(5:30 시작)까지 들어야 신청할 수 있습니다.${S.age===CARE.long.age?' 초3은 주5회 등원하면 5:30에 끝나는 수업을 듣는 날도 됩니다.':''}`;return''}
+  if(!x.full)return`그날 6:30에 끝나는 수업(5:30 시작)까지 들어야 신청할 수 있습니다.`;return''}
 
 /* 이 학년이 돌봄·코칭을 신청할 수 있는 요일 (5:30 수업이 열리는 날) */
-const careDays=S=>DAYS.filter(d=>CLASSES.some(c=>sessions(c,S).some(x=>x.d===d&&(x.t==='5:30'||(isLong(S,plan(S).length)&&x.t==='4:30')))));
+const careDays=S=>careLater(S)?[]:DAYS.filter(d=>CLASSES.some(c=>sessions(c,S).some(x=>x.d===d&&x.t==='5:30')));
 /* 과목이 바뀐 뒤 돌봄·코칭과 하원 선택 정리 */
-function tidy(S){const out=[],P=plan(S),few=P.length<CARE.min;if(few)S.careUse='';
-  for(const d of DAYS){const x=P.find(p=>p.d===d);if(S.care[d]&&(!x||few||(!x.full&&!x.early))){delete S.care[d];out.push(d)}if(!x)delete S.walk[d]}
+function tidy(S){const out=[],P=plan(S),few=!careOpen(S);if(few)S.careUse='';
+  for(const d of DAYS){const x=P.find(p=>p.d===d);if(S.care[d]&&(!x||few||!x.full)){delete S.care[d];out.push(d)}if(!x)delete S.walk[d]}
   return out.length?`과목이 바뀌어 ${out.join('·')}요일 돌봄·코칭을 뺐습니다.`:''}
 const rideKey=S=>come(S)+plan(S).map(x=>x.d+x.home+x.ride).join();
 /* 겹치는 수업 찾기 */
@@ -271,7 +270,7 @@ async function api(q,body){const c=new AbortController(),t=setTimeout(()=>c.abor
   try{const r=await fetch(API+'?api='+q+'&t='+Date.now(),{credentials:'omit',signal:c.signal,...(body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{})});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 function main(BOOT){if(BOOT)useConfig(BOOT);const live=!!BOOT;let SEATS=BOOT?.seats||(live?{}:{'rhy|화|3:30':[10,10],'job|목|3:30':[6,8],'coach|목|6:30':[12,15]}); /* 시안에는 예시 인원 */
 const $=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
-const FIELDS=['cls','sibn','sibb','ref1','ref2','kid','dob','par','tel','tel2','pay','health','etc'];
+const FIELDS=['cls','sibn','sibb','ref1','ref2','kid','dob','par','tel','tel2','pay','health','etc','voice'];
 const blank=()=>({v:DATA_VER,age:7,start:RULE.months[0],sel:{},org:'',work:'',come:'',sib:'no',ref:'no',term:'1',care:{},careUse:'',walk:{},rideOk:'',sex:''});
 let S={...blank(),sel:{links:[1],sem:[8,9],facto:[1]},org:'kg',work:'yes',cls:'예시반',term:'6',care:{'목':'coach'},careUse:'yes',walk:{'화':1}},openBill=false,timer;
 const seg=(id,opts,key,num)=>{$(id).innerHTML=opts.map(([v,t,s])=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${String(S[key])===String(v)?' checked':''}><span class="${s?'':'one'}">${t}${s?`<small>${s}</small>`:''}</span></label>`).join('');
@@ -296,21 +295,21 @@ const careBtns=(d,chip)=>CARE.kinds(S.age).map(k=>{const on=S.care[d]===k,fl=!on
 function planView(){const r=calc(S),T=CARE.free;
   $('come').innerHTML=comes(S).map(([v,t])=>`<label><input type="radio" name="come" id="come-${v}" value="${v}"${come(S)===v?' checked':''}><span class="one">${t}</span></label>`).join('');
   $('comew').textContent=(come(S)==='walk'?'직접 등원하면 하원 차량을 타는 경우에만 차량비가 있습니다.':comeBus(S)?'등원과 하원을 합친 왕복이 차량비에 포함됩니다. 하원을 직접 하셔도 등원 차량을 타면 차량비가 있습니다.':'등원 차량은 따로 받지 않고, 집으로 가는 하원 차량을 탈 때만 차량비가 있습니다.')+' 요일마다 다르면 기타 요청사항에 적어 주세요.';
-  const can=careOpen(S),any=can&&r.P.some(x=>x.care||!careWhy(S,x.d)),names=CARE.kinds(S.age).map(k=>CARE[k].n).join('·'),lg=isLong(S,r.nd);
+  const can=careOpen(S),any=can&&r.P.some(x=>x.care||!careWhy(S,x.d)),names=CARE.kinds(S.age).map(k=>CARE[k].n).join('·'),later=careLater(S);
   $('usecare').hidden=!can;$('usecare').innerHTML=can?[['yes','이용합니다'],['no','이용하지 않습니다']].map(([v,t])=>`<label><input type="radio" name="usecare" id="usecare-${v}" value="${v}"${S.careUse===v?' checked':''}><span class="one">${t}</span></label>`).join(''):'';
-  $('usew').textContent=(can?`주 ${CARE.min}회 이상 등원하시면 이용 여부를 꼭 골라 주세요.`:`주 ${CARE.min}회 이상 등원하고 6:30에 끝나는 수업까지 듣는 날에 ${names}을 이용할 수 있습니다.`)+` 토요일 이벤트 수업은 돌봄·코칭을 이용하지 않으셔도 주 ${CARE.sat}회 이상 수강하면 참여할 수 있습니다.`;
-  $('usem').textContent=!can||S.careUse!=='yes'||r.used?'':any?`아래에서 ${names}을 이용할 요일을 골라 주세요.`:`지금 고르신 수업으로는 이용할 수 있는 요일이 없습니다. ${careDays(S).length?`${careDays(S).join('·')}요일 ${lg?'4:30이나 ':''}5:30 수업을 더하거나 `:''}'이용하지 않습니다'를 골라 주세요.`;
-  $('meter').innerHTML=Object.entries(T).map(([n,h])=>`<li class="${r.nd===+n?'on':''}">주${n}회 등원<b>무료 ${S.age===CARE.long.age&&+n===CARE.long.days?`최대 ${CARE.long.free}`:h}시간</b>${r.nd===+n?`${r.used}시간 신청함`:'일주일 기준'}</li>`).join('');
-  $('carep').textContent=`주 ${CARE.min}회 이상 등원하는 아이가 그날 6:30에 끝나는 수업(5:30 시작)까지 들으면 6:30~7:30 ${CARE.kinds(S.age).map(k=>`${CARE[k].n}(${CARE[k].d}, 정원 ${CARE[k].cap}명)`).join(' 또는 ')}을 신청할 수 있습니다. 수업이 더 일찍 끝나는 날은 6:30까지 아이를 따로 돌봐 드릴 수 없어 신청할 수 없습니다.${S.age===CARE.long.age?` 다만 초3이 주5회 등원하면 5:30에 끝나는 수업을 듣는 날에도 5:30~7:30에 코칭교실에서 숙제를 할 수 있고, 일주일에 최대 ${CARE.long.free}시간입니다.`:''}${careDays(S).length?'':` 지금은 ${AGE[S.age][0]}의 5:30 수업이 없어 신청할 수 있는 요일이 없습니다.`} 신청하면 한 달 동안 바꿀 수 없습니다.${CARE.extra?` 무료 시간을 넘으면 1시간에 ${won(CARE.extra)}이고, 매주 1시간이면 월 ${won(CARE.extra*CARE.weeks)}입니다(${CARE.weeks}주 기준).`:''}`;
+  $('usew').textContent=(later?`초3은 5:30에 끝나는 날도 7:30까지 코칭교실에 있을 수 있습니다. 다만 ${S.start}월에는 초3 강의가 부족하여, 앞으로 강의가 개설되면 이용하실 수 있습니다.`:can?`주 ${CARE.min}회 이상 등원하시면 이용 여부를 꼭 골라 주세요.`:`주 ${CARE.min}회 이상 등원하고 6:30에 끝나는 수업까지 듣는 날에 ${names}을 이용할 수 있습니다.`)+` 토요일 이벤트 수업은 돌봄·코칭을 이용하지 않으셔도 주 ${CARE.sat}회 이상 수강하면 참여할 수 있습니다.`;
+  $('usem').textContent=!can||S.careUse!=='yes'||r.used?'':any?`아래에서 ${names}을 이용할 요일을 골라 주세요.`:`지금 고르신 수업으로는 이용할 수 있는 요일이 없습니다. ${careDays(S).length?`${careDays(S).join('·')}요일 5:30 수업을 더하거나 `:''}'이용하지 않습니다'를 골라 주세요.`;
+  $('meter').hidden=$('carep').hidden=later;$('meter').innerHTML=Object.entries(T).map(([n,h])=>`<li class="${r.nd===+n?'on':''}">주${n}회 등원<b>무료 ${h}시간</b>${r.nd===+n?`${r.used}시간 신청함`:'일주일 기준'}</li>`).join('');
+  $('carep').textContent=`주 ${CARE.min}회 이상 등원하는 아이가 그날 6:30에 끝나는 수업(5:30 시작)까지 들으면 6:30~7:30 ${CARE.kinds(S.age).map(k=>`${CARE[k].n}(${CARE[k].d}, 정원 ${CARE[k].cap}명)`).join(' 또는 ')}을 신청할 수 있습니다. 수업이 더 일찍 끝나는 날은 6:30까지 아이를 따로 돌봐 드릴 수 없어 신청할 수 없습니다.${S.age===8||S.age===9?' 초1·초2 코칭 수업은 우선 시범적으로 6:30에 시작하는 시간만 가능합니다.':''}${careDays(S).length?'':` 지금은 ${AGE[S.age][0]}의 5:30 수업이 없어 신청할 수 있는 요일이 없습니다.`} 신청하면 한 달 동안 바꿀 수 없습니다.${CARE.extra?` 무료 시간을 넘으면 1시간에 ${won(CARE.extra)}이고, 매주 1시간이면 월 ${won(CARE.extra*CARE.weeks)}입니다(${CARE.weeks}주 기준).`:''}`;
   $('plan').innerHTML=r.P.map(x=>{const why=careWhy(S,x.d);return`<div class="pd ${x.ride}"><h3>${x.d}</h3><div><p class="k">수업</p>${x.ss.map(y=>`<p>${y.t} ${y.c.n}</p>`).join('')}</div>
-<div><p class="k">${x.early?'5:30':'6:30'} 돌봄·코칭</p>${!x.care&&why?`<p>${x.late?'6:30 수업이 있는 날':why}</p>`:`<div class="chips">${careBtns(x.d,1)}</div>`}</div>
+<div><p class="k">6:30 돌봄·코칭</p>${!x.care&&why?`<p>${x.late?'6:30 수업이 있는 날':why}</p>`:`<div class="chips">${careBtns(x.d,1)}</div>`}</div>
 <div><p class="k">하원</p><p class="ride">${x.home} ${x.ride==='bus'?'학원 차량':'직접 하원'}</p><div class="seg">${[['bus','차량 이용'],['walk','직접 하원']].map(([v,t])=>`<label><input type="radio" name="ride-${x.d}" id="ride-${x.d}-${v}" data-ride="${x.d}" value="${v}"${x.ride===v?' checked':''}><span class="one">${t}</span></label>`).join('')}</div></div></div>`}).join('')||'<p class="off">시간표에서 과목을 고르면 요일별 일정이 나옵니다.</p>';
   $('rok').hidden=!r.P.length;$('c4').checked=!!S.rideOk&&S.rideOk===rideKey(S)}
 let pend=null;
 const pick=(d,k)=>{S.care[d]=k;S.careUse='yes'};
 function careClick(d,k){if(S.care[d]===k){delete S.care[d];return draw()}
   const why=isFull(k,d,CARE.time)?CLOSED+' 다른 요일을 골라 주세요.':careWhy(S,d);if(why)return say(why);
-  const q=calc(S),me=q.P.find(x=>x.d===d),more=CARE.extra&&!S.care[d]&&q.used+(me.early?2:1)>q.free?`${q.free?`무료 ${q.free}시간을 넘어`:'무료 시간이 없어'} 월 ${won(CARE.extra*CARE.weeks)}이 추가됩니다.`:'';
+  const q=calc(S),me=q.P.find(x=>x.d===d),more=CARE.extra&&!S.care[d]&&q.used+1>q.free?`${q.free?`무료 ${q.free}시간을 넘어`:'무료 시간이 없어'} 월 ${won(CARE.extra*CARE.weeks)}이 추가됩니다.`:'';
   if(Object.keys(S.care).length){pick(d,k);draw();return more&&say(more)}
   pend=[d,k];$('dlg').innerHTML=`<h2>${CARE[k].n} 신청 안내</h2><p><b>한번 신청하면 한 달 안에는 바꿀 수 없습니다.</b> 요일과 클래스를 확인해 주세요. 신청서를 내기 전까지는 고칠 수 있습니다.</p><p>${d}요일 ${me.careT} ${CARE[k].n}을 신청하면 하원 시간은 ${CARE.home}이 됩니다.${more?` <b>${more}</b>`:''}</p><p><button class="go" id="careok">확인하고 신청</button></p><button id="close" style="width:100%;min-height:44px">취소</button>`;$('dlg').showModal()}
 function ageText(c){if(c.ages)return c.ages;const a=[...new Set(c.s.filter(s=>RULE.months.some(m=>open_(s,m))).flatMap(s=>s[2]))].sort((x,y)=>x-y);return a.length>1?`${AGE[a[0]][0]}~${AGE[a[a.length-1]][0]}`:AGE[a[0]][0]}
@@ -320,7 +319,7 @@ function list(){$('list').innerHTML=CLASSES.filter(shown).map(c=>{const ss=sessi
   else if(ss.length){const ps=f.map(n=>[n,priceOf(c,S,n)]).filter(x=>x[1]);
     b=`<div class="p">${ps.length?ps.map(([n,q])=>`주${n}회${n===1&&onceDay(c,S)?` (${onceDay(c,S)}요일)`:''} ${fee(q)}${cut(c,S)<1?`<br><b>1월 ${won(janOf(q,cut(c,S)).reduce((a,b)=>a+b))}</b> <small>${c.janText}</small>`:''}`).join('<br>'):`금액 안내 예정`}</div><div class="chips">${ss.map(x=>btn(c,x,1)).join('')}</div>${ss.every(x=>isFull(c.id,x.d,x.t))?`<p class="warn">${CLOSED}</p>`:''}`}
   else{const later=c.s.filter(s=>s[2].includes(S.age)&&(s[3]||1)>S.start&&RULE.months.includes(s[3]))[0];b=`<p class="off">${later?`${AGE[S.age][0]} 반은 ${later[3]}월에 시작합니다 (${later[0]} ${later[1]})`:`지금 신청받는 ${AGE[S.age][0]} 반은 없습니다`}</p>`}
-  return`<article class="sub"><header class="${c.c}"><h3>${c.n}</h3><p>${c.d} · ${ageText(c)}</p></header><div class="b">${b}${ss.length&&S.start===1&&c.until?`<p class="note"><b>${ended(c,S)||`1월 신청은 ${md(c.until)}까지 받습니다. 수업 2주 전에 재료 주문을 마감하기 때문입니다.`}</b></p>`:''}${c.note&&ss.length?`<p class="note">${c.note}</p>`:''}</div></article>`}).join('')}
+  return`<article class="sub"><header class="${c.c}"><h3>${c.n}</h3><p>${c.d} · ${ageText(c)}</p></header><div class="b">${b}${ss.length&&S.start===1&&c.until?`<p class="note"><b>${ended(c,S)||`1월 신청은 ${md(c.until)}까지 받습니다.`}</b></p>`:''}${c.note&&ss.length?`<p class="note">${c.note}</p>`:''}</div></article>`}).join('')}
 function bill(){const r=calc(S),li=(a,b,k='',x='')=>`<li class="${k}"><span>${a}</span><span>${b}</span>${x}</li>`;
   const cap=r.raw>RULE.max||(S.term==='6'&&r.raw2>RULE.max);
   const items=r.items.map(x=>{const mar=x.ss.some(s=>s[4]===2)&&x.c.s.find(s=>s[3]===3&&s[2].includes(S.age));
@@ -367,7 +366,7 @@ function submit(){const r=calc(S),miss=[];if(!r.ns)miss.push('과목');r.part.fo
   [['kid','아이 이름'],['dob','아이 생년월일'],['sex','아이 성별'],['par','보호자 성함'],['pay','결제 방식']].forEach(([k,t])=>S[k]||miss.push(t));
   if(!/^010-\d{4}-\d{4}$/.test(S.tel||''))miss.push('보호자 휴대폰(11자리)');if(!$('c1').checked)miss.push('개인정보 수집·이용 동의');
   $('gow').textContent=miss.length?'확인이 필요합니다: '+miss.join(', '):'';if(miss.length)return;
-  $('dlg').innerHTML=`<h2>신청 내용 확인</h2><dl><dt>아이</dt><dd>${esc(S.kid)} (${AGE[S.age][0]}, ${esc(S.sex)})</dd><dt>다니는 기관</dt><dd>${{kg:'향기로운유치원',dc:'향기로운어린이집',el:'초등학교',etc:'기타 기관'}[S.org]} ${esc(S.cls)}</dd><dt>맞벌이</dt><dd>${S.work==='yes'?'예':'아니요'}</dd><dt>과목</dt><dd>${r.items.map(x=>`${x.c.n} ${x.ss.map(when).join(', ')}${janNote(x.c,S)}`).join('<br>')}</dd>${careOpen(S)?`<dt>돌봄·코칭</dt><dd>${r.used?r.P.filter(x=>x.care).map(x=>`${x.d} ${CARE[x.care].n} ${x.careT}`).join(', '):'이용하지 않음'}</dd>`:''}<dt>등원</dt><dd>${comeText(S)}</dd><dt>요일별 하원</dt><dd>${r.P.map(x=>`${x.d} ${x.home} ${x.ride==='bus'?'학원 차량':'직접 하원'}${x.care?` (${CARE[x.care].n} 후)`:''}`).join('<br>')}</dd><dt>할인</dt><dd>${r.r1?r.r1+'%':'없음'}${r.r2!==r.r1?`, ${S.start+1}월부터 ${r.r2}%`:''}</dd><dt>${S.start}월 납부</dt><dd><b>${won(r.first)}</b>${r.tbd.length?' (금액 미정 과목 제외)':''}</dd><dt>${S.start+1}월부터</dt><dd>${won(r.next)}</dd></dl>${r.used?`<p><b>돌봄·코칭은 신청 후 한 달 안에는 바꿀 수 없습니다.</b>${r.over?` 무료 시간을 넘은 주 ${r.overH}시간은 월 ${won(r.over)}입니다.`:''}</p>`:''}${live?`<p class="warn" id="sendw" role="alert"></p><button class="go" id="send"${BOOT.mode==='마감'?' disabled':''}>${BOOT.mode==='마감'?'신청 마감':'이대로 신청하기'}</button><button id="close" style="width:100%;min-height:44px">고치기</button>`:'<p>시안이라 여기까지만 보입니다. 이 신청은 저장되지 않았습니다.</p><button class="go" id="close">닫기</button>'}`;$('dlg').showModal()}
+  $('dlg').innerHTML=`<h2>신청 내용 확인</h2><dl><dt>아이</dt><dd>${esc(S.kid)} (${AGE[S.age][0]}, ${esc(S.sex)})</dd><dt>다니는 기관</dt><dd>${{kg:'향기로운유치원',dc:'향기로운어린이집',el:'초등학교',etc:'기타 기관'}[S.org]} ${esc(S.cls)}</dd><dt>맞벌이</dt><dd>${S.work==='yes'?'예':'아니요'}</dd><dt>과목</dt><dd>${r.items.map(x=>`${x.c.n} ${x.ss.map(when).join(', ')}${janNote(x.c,S)}`).join('<br>')}</dd>${careOpen(S)?`<dt>돌봄·코칭</dt><dd>${r.used?r.P.filter(x=>x.care).map(x=>`${x.d} ${CARE[x.care].n} ${x.careT}`).join(', '):'이용하지 않음'}</dd>`:''}<dt>등원</dt><dd>${comeText(S)}</dd><dt>요일별 하원</dt><dd>${r.P.map(x=>`${x.d} ${x.home} ${x.ride==='bus'?'학원 차량':'직접 하원'}${x.care?` (${CARE[x.care].n} 후)`:''}`).join('<br>')}</dd><dt>할인</dt><dd>${r.r1?r.r1+'%':'없음'}${r.r2!==r.r1?`, ${S.start+1}월부터 ${r.r2}%`:''}</dd><dt>${S.start}월 납부</dt><dd><b>${won(r.first)}</b>${r.tbd.length?' (금액 미정 과목 제외)':''}</dd><dt>${S.start+1}월부터</dt><dd>${won(r.next)}</dd>${S.voice?`<dt>의견</dt><dd>${esc(S.voice)}</dd>`:''}</dl>${r.used?`<p><b>돌봄·코칭은 신청 후 한 달 안에는 바꿀 수 없습니다.</b>${r.over?` 무료 시간을 넘은 주 ${r.overH}시간은 월 ${won(r.over)}입니다.`:''}</p>`:''}${live?`<p class="warn" id="sendw" role="alert"></p><button class="go" id="send"${BOOT.mode==='마감'?' disabled':''}>${BOOT.mode==='마감'?'신청 마감':'이대로 신청하기'}</button><button id="close" style="width:100%;min-height:44px">고치기</button>`:'<p>시안이라 여기까지만 보입니다. 이 신청은 저장되지 않았습니다.</p><button class="go" id="close">닫기</button>'}`;$('dlg').showModal()}
 narrow.addEventListener('change',draw);if(live){setInterval(seatsNow,60000);document.addEventListener('visibilitychange',seatsNow)}
 if(live){S=blank();$('demo').hidden=BOOT.mode==='접수';$('demot').textContent=BOOT.mode==='마감'?'지금은 신청을 받지 않습니다.':'시험 중입니다. 여기서 낸 신청은 시트에 "시험"으로 저장됩니다.'}
 const start=d=>{if(d?.S?.v===DATA_VER)S={...blank(),...d.S};init()};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data)}
