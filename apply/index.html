@@ -351,5 +351,8 @@ if(live){S=blank();$('demo').hidden=BOOT.mode==='접수';$('demot').textContent=
 const start=d=>{if(d?.S?.v===DATA_VER)S={...blank(),...d.S};init()};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data)}
 if(!API)main(null);
 else{const d=document,w=d.getElementById('wait'),load=()=>{d.body.classList.add('wait');w.hidden=false;w.innerHTML='<h1>향기로운어학원 수강신청</h1><p role="status">수업 정보를 불러오는 중입니다. 몇 초만 기다려 주세요.</p>';
-  api('boot').then(b=>{if(!b||!b.classes)throw new Error('준비 중');w.hidden=true;d.body.classList.remove('wait');main(b)}).catch(e=>{console.error(e);w.hidden=false;d.body.classList.add('wait');w.innerHTML='<p role="alert">신청 페이지를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.</p><button class="go" id="again">다시 불러오기</button><p>계속 열리지 않으면 010-8689-7851로 연락해 주세요.</p>';d.getElementById('again').onclick=load})};load()}
+  api('boot').then(b=>{if(!b||!b.classes)throw new Error('준비 중');
+    /* 접수 상태가 '시험'인 동안은 시험용 주소(?test)로 들어온 경우에만 신청 화면을 보여 줍니다. '접수'로 바꾸면 모두에게 열립니다. */
+    if(b.mode==='시험'&&!/[?&]test\b/.test(location.search)){w.innerHTML='<h1>향기로운어학원 수강신청</h1><p>수강신청을 준비하고 있습니다. 열리면 안내해 드리겠습니다.</p><p><a href="/">홈페이지로 가기</a></p>';return}
+    w.hidden=true;d.body.classList.remove('wait');main(b)}).catch(e=>{console.error(e);w.hidden=false;d.body.classList.add('wait');w.innerHTML='<p role="alert">신청 페이지를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.</p><button class="go" id="again">다시 불러오기</button><p>계속 열리지 않으면 010-8689-7851로 연락해 주세요.</p>';d.getElementById('again').onclick=load})};load()}
 </script></body></html>
