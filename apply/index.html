@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>향기로운어학원 수강신청</title>
+<meta name="description" content="향기로운어학원 수강신청. 과목을 고르면 할인과 차량비가 반영된 월 납부금액이 바로 계산됩니다.">
+<meta property="og:title" content="향기로운어학원 수강신청">
+<meta property="og:description" content="과목을 고르면 월 납부금액이 바로 계산됩니다.">
+<meta property="og:url" content="https://fragrantedu.com/apply/">
+<meta property="og:image" content="https://fragrantedu.com/img/hero.jpg">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fbf7f1;--ink:#26352c;--deep:#35503f;--coral:#d9634a;--sub:#5d6a61;--line:#ddd5c8;--card:#fff;
+--eng:#cfe1fa;--math:#d6ecb4;--kor:#fbdcd2;--exp:#fbe8ab;--gym:#ddd3f3}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;color-scheme:light;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;word-break:keep-all}
+h1,h2,h3{font-family:Jua,"Noto Sans KR",sans-serif;font-weight:400;line-height:1.15;margin:0}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+.band{padding:28px max(4vw,16px)}.in{max-width:1240px;margin:auto}
+header{background:var(--deep);color:#fff}
+header h1{font-size:clamp(32px,5vw,46px)}
+header p{margin:8px 0 0;max-width:60ch}
+.demo{background:#ffe3a6;color:#4b3600;font-size:14px;padding:10px max(4vw,16px)}
+.demo .in{display:flex;gap:6px 14px;align-items:center;flex-wrap:wrap}.demo button{text-decoration:underline;min-height:44px;font-weight:700}
+.pick{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;margin-top:20px}
+fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margin-bottom:6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:block;min-height:44px;padding:6px 14px;border-radius:12px;background:#ffffff;border:1.5px solid var(--line);text-align:center;line-height:1.25;color:var(--ink)}
+.seg small{display:block;font-size:13px;color:var(--sub)}.seg .one{padding-block:10px}
+.seg input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.seg input:checked+span small{color:#fff}
+.seg input:focus-visible+span{outline:3px solid #ffcf5c;outline-offset:2px}
+.main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;align-items:start}
+section{margin-bottom:44px}h2{font-size:28px;margin-bottom:6px}section>p{margin:0 0 14px;color:var(--sub)}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin:0 0 12px;padding:0;list-style:none}.key i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:5px;vertical-align:-2px}
+.tt{display:grid;grid-template-columns:52px repeat(5,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.tt>*{border-top:1px solid var(--line);padding:5px}.tt .h{border-top:0;background:#efe8db;text-align:center;font-weight:700;padding:8px 0}.tt .t{font-size:13px;color:var(--sub);text-align:center;padding-top:12px}
+.tt .c{border-left:1px solid var(--line);display:grid;gap:5px;align-content:start}
+.s{display:block;width:100%;min-height:48px;text-align:left;border-radius:9px;padding:6px 8px;line-height:1.25;font-size:14px;font-weight:500;border:2px solid transparent;color:var(--ink)}
+.s small{display:block;font-size:13px;font-weight:400}
+.eng{background:var(--eng)}.math{background:var(--math)}.kor{background:var(--kor)}.exp{background:var(--exp)}.gym{background:var(--gym)}
+.s[aria-pressed=true]{background:var(--deep);color:#fff;border-color:var(--deep)}.s[aria-pressed=true]::after{content:"✓ 선택";font-size:13px;color:#ffdf8f}
+.s.no{opacity:.45}.s.shut{background:#e4e0d8;color:#5a5f5b;border-color:transparent;cursor:not-allowed}.s .shut{color:#8f2c17;font-weight:700}.s .few{color:#8f2c17;font-weight:700}.s[aria-pressed=true] small{color:#fff}
+.care{background:#efe7d6;border-color:#b8a988;border-style:dashed}
+.day h3{font-size:20px;margin:14px 0 6px}.day div{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:6px}
+#msg{position:fixed;left:50%;translate:-50% 0;bottom:96px;background:#26352c;color:#fff;border-radius:12px;padding:12px 18px;z-index:9;width:max-content;max-width:calc(100vw - 32px);box-shadow:0 6px 24px #0005}#msg:empty{display:none}
+.five{background:var(--coral);background:#b94a33;color:#fff;border-radius:16px;padding:18px 20px;margin-bottom:20px}.five h3{font-size:22px}.five p{margin:6px 0 0}
+.five b{background:#fff;color:#8f3521;border-radius:8px;padding:2px 9px;font-size:14px;margin-left:8px;font-family:"Noto Sans KR";vertical-align:3px}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.sub{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.sub header{color:var(--ink);padding:10px 14px}.sub h3{font-size:20px}.sub header p{margin:2px 0 0;font-size:14px}
+.sub .b{padding:12px 14px;display:grid;gap:8px;flex:1;align-content:start}.sub .p{font-weight:700}.sub .p small{font-weight:400;color:var(--sub);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips .s{width:auto;min-height:44px;font-size:14px}.chips .s[aria-pressed=true]::after{content:" ✓"}
+.off{color:var(--sub);font-size:14px;margin:0}.tag{font-size:13px;background:#fff;border-radius:6px;padding:1px 7px;margin-left:5px;font-family:"Noto Sans KR"}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}.box h3{font-size:20px;margin-bottom:4px}.box>p{margin:0 0 10px;font-size:15px;color:var(--sub)}
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:12px}
+.f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid #a9a294;border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
+.f small{color:var(--sub);font-size:13px}.warn{color:#a8341d;font-size:14px;margin:8px 0 0}.warn:empty{display:none}
+.meter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}.meter li{flex:1 1 130px;background:#efe7d6;border-radius:12px;padding:10px 14px;font-size:14px}.meter b{display:block;font:400 22px/1.2 Jua,sans-serif}.meter .on{background:var(--deep);color:#fff}
+.plan{display:grid;gap:10px}.pd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.3fr);gap:8px 16px;align-items:start}
+.pd h3{font-size:28px;color:var(--deep)}.pd p{margin:0;font-size:15px}.pd .k{font-size:13px;color:var(--sub)}.pd .ride{font:400 20px/1.3 Jua,sans-serif}.pd .chips{margin-top:4px}.pd .seg{margin-top:4px}.pd.walk .ride{color:#a8341d}.pd .warn{margin-top:6px;font-size:13px}
+@media(max-width:700px){.pd{grid-template-columns:40px minmax(0,1fr)}.pd>div{grid-column:2}}
+.ok{display:flex;gap:10px;align-items:start;min-height:44px;padding:8px 0}.ok input{width:22px;height:22px;flex:none;margin:1px 0;accent-color:var(--coral)}
+.bill{position:sticky;top:16px;background:var(--card);border:2px solid var(--deep);border-radius:18px;overflow:hidden;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
+.bill .top{background:var(--deep);color:#fff;padding:14px 18px;width:100%;text-align:left;cursor:default}
+.bill .top span{display:block;font-size:14px}.bill .top b{font:400 34px/1.1 Jua,sans-serif;display:block}
+.bill .d{padding:14px 18px;overflow:auto}.bill ul{list-style:none;margin:0;padding:0}.bill li{display:flex;justify-content:space-between;gap:8px;padding:5px 0;align-items:start}.bill li>span:first-child{flex:1}.bill li>span:nth-child(2){white-space:nowrap}
+.bill li small{display:block;color:var(--sub);font-size:13px}.bill hr{border:0;border-top:1px dashed #b9b09f;margin:8px 0}
+.bill .m{color:#a8341d;font-weight:500}.bill .n{font-size:13px;color:var(--sub);margin:8px 0 0}.bill .sum{font-weight:700}
+.x{width:44px;height:44px;margin:-9px -12px -9px -6px;flex:none;font-size:20px;color:var(--sub)}
+.go{width:100%;min-height:54px;border-radius:14px;background:var(--coral);background:#c04f37;color:#fff;font:400 21px Jua,sans-serif}
+.lines{white-space:pre-line;font-size:15px;background:#f4eee3;border-radius:10px;padding:12px 14px;margin:8px 0}
+dialog{border:0;border-radius:18px;padding:22px;max-width:520px;width:calc(100vw - 32px);color:var(--ink);background:#fff}dialog::backdrop{background:#1c2a22b0}dialog h2{margin-bottom:10px}dialog dl{display:grid;grid-template-columns:7em 1fr;gap:6px 10px;margin:0 0 14px}dialog dt{color:var(--sub)}dialog dd{margin:0}
+.more{display:none}
+@media(max-width:960px){.main{grid-template-columns:minmax(0,1fr)}.pick{grid-template-columns:minmax(0,1fr)}
+.bill{position:fixed;inset:auto 0 0 0;top:auto;border-radius:18px 18px 0 0;border-width:2px 0 0;z-index:5;max-height:80vh}.bill .d{display:none}.bill.open .d{display:block}.bill .top{display:grid;grid-template-columns:1fr auto;align-items:center;cursor:pointer;padding:10px 18px}.bill .top b{font-size:28px;grid-column:1}.more{display:block!important;grid-column:2;grid-row:1/3;border:1px solid #fff9;border-radius:10px;padding:6px 12px}
+body{padding-bottom:84px}}
+@media(max-width:700px){.seg span{padding-inline:11px}}
+.waitbox{max-width:560px;margin:48px auto;padding:0 20px;text-align:center;font-size:18px}.waitbox .go{margin:16px 0}
+.wait .demo,.wait header,.wait header~.band{display:none}
+</style></head><body>
+<div class="waitbox" id="wait" hidden></div>
+<div class="demo" id="demo"><div class="in"><span id="demot">시안입니다. 7세 아이가 과목을 고른 상태를 예시로 넣었고, 신청해도 저장되지 않습니다. 신청 인원과 마감 표시도 예시이고, 금액은 확정 전입니다.</span><button id="clear">비우고 처음부터 해보기</button></div></div>
+<header class="band"><div class="in"><h1>향기로운어학원 수강신청</h1><p>과목을 고르면 할인과 차량비가 반영된 월 납부금액이 바로 계산됩니다.</p>
+<div class="pick"><fieldset><legend>아이 학년 (2027년 3월 기준)</legend><div class="seg" id="ages"></div></fieldset>
+<fieldset><legend>수업 시작</legend><div class="seg" id="starts"></div></fieldset></div></div></header>
+<div class="band"><div class="in main"><main>
+<section id="home"><h2>우리 아이 기본 정보</h2><div class="box"><h3>지금 다니는 기관</h3><div class="seg" id="org"></div><div class="f" id="orgf" hidden><label><span class="lab" id="clsl">이용 반 이름</span><input id="cls" autocomplete="off"></label></div></div>
+<div class="box"><h3>맞벌이 가정인가요?</h3><div class="seg" id="work"></div><p id="workw" hidden>4시나 5시까지 기관에서 지내고 오는 아이는 4:30이나 5:30 수업부터 듣고, 이어서 6:30 수업이나 돌봄·코칭을 고를 수 있습니다.</p></div></section>
+<section id="time"><h2 id="tth"></h2><p>듣고 싶은 시간을 누르면 담기고, 다시 누르면 빠집니다. 한 수업은 50분입니다. 정원이 찬 강좌는 신청할 수 없습니다. (협의)라고 적힌 수업은 시간을 맞추는 중이라 바뀔 수 있습니다.</p><ul class="key" id="key"></ul><div id="tt"></div></section>
+<section id="all"><h2>전체 프로그램</h2><p>금액은 월 교육비이고, 재료비가 있는 과목은 재료비를 합한 금액입니다. 다른 학년만 듣는 과목도 함께 보여 드립니다.</p>
+<div class="five"><h3>주5회 과정<b>준비 중</b></h3><p>어학원 영어, 수학(플레이팩토·대치동 셈수학·메타수학), 언어(IB-PYP 영어·IB 독서·발표력)를 월~금으로 묶은 과정입니다. 시간표가 정해지면 여기에서 신청하실 수 있습니다.</p></div>
+<div class="list" id="list"></div></section>
+<section id="day"><h2>요일별 돌봄·코칭과 하원</h2><p>수업이 있는 날마다 끝나는 시간에 맞춰 학원 차량을 타는 것으로 정해져 있습니다. 직접 데려가시거나 걸어서 하원하는 날만 바꿔 주세요.</p>
+<div class="box"><h3>등원 방법</h3><div class="seg" id="come"></div><p id="comew"></p></div>
+<ul class="meter" id="meter"></ul><p id="carep"></p><div class="plan" id="plan"></div>
+<label class="ok" id="rok"><input type="checkbox" id="c4"><span><b>등원 방법과 요일별 하원 방법, 시간을 모두 확인했습니다. (필수)</b> 직접 하원으로 바꾸지 않은 날은 아이가 학원 차량을 탑니다.</span></label>
+<p>차량비는 월 금액이고 한 과목 35,000원, 두 과목 30,000원, 세 과목 이상 20,000원, 주5회 등원은 무료입니다. 강당 프로그램만 듣는 날에 차량을 타면 35,000원입니다. 유치원·어린이집 원아는 학원에서 집으로 가는 하원 편도, 초등학생은 학교에서 학원으로 오는 등원까지 왕복 요금입니다.</p></section>
+<section id="disc"><h2>할인</h2><p>과목 수와 등원 일수에 따른 할인은 자동으로 들어갑니다. 아래는 해당하는 것만 골라 주세요. 학원에서 확인한 뒤 확정됩니다.</p>
+<div class="box"><h3>어린이집·유치원 이용 원아 8%</h3><p>위에서 향기로운유치원이나 향기로운어린이집을 고르고 반 이름을 적으시면 자동으로 적용됩니다.</p><p class="warn" id="orgw"></p></div>
+<div class="box"><h3>형제할인 5%</h3><p>형제·자매가 향기로운어학원에 함께 다니는 경우입니다.</p><div class="seg" id="sib"></div><div class="f" id="sibf" hidden><label><span class="lab">형제·자매 이름</span><input id="sibn" autocomplete="off"></label><label><span class="lab">형제·자매 생년월일</span><input id="sibb" type="date" min="2010-01-01" max="2026-12-31"></label></div><p class="warn" id="sibw"></p></div>
+<div class="box"><h3>지인추천 1명당 5%</h3><p>추천해 주신 분의 이름을 적으셔야 적용됩니다. 3월 수업 수강신청까지 받습니다.</p><div class="seg" id="ref"></div><div class="f" id="reff" hidden><label><span class="lab">추천해 주신 분 이름</span><input id="ref1" autocomplete="off"></label><label><span class="lab">한 분 더 (있는 경우)</span><input id="ref2" autocomplete="off"></label></div><p class="warn" id="refw"></p></div>
+<div class="box"><h3>수강 기간</h3><div class="seg" id="term"></div><p class="warn" id="termw"></p></div>
+</section>
+<section id="who"><h2>신청 정보</h2><div class="box"><div class="f">
+<label><span class="lab">아이 이름</span><input id="kid" autocomplete="off"></label>
+<label><span class="lab">아이 생년월일</span><input id="dob" type="date" min="2014-01-01" max="2026-12-31"></label>
+<div><span class="lab">아이 성별</span><div class="seg" id="sex"></div></div>
+<label><span class="lab">보호자 성함</span><input id="par" autocomplete="name"></label>
+<label><span class="lab">보호자 휴대폰</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
+<label><span class="lab">비상 연락처 (선택)</span><input id="tel2" type="tel" inputmode="numeric" autocomplete="off"></label>
+<label><span class="lab">결제 방식</span><select id="pay"><option value="">골라 주세요</option><option>카드 결제</option><option>계좌이체</option><option>현금</option><option>기타 (학원과 상담)</option></select></label>
+<label><span class="lab">알레르기·건강상 유의사항 (선택)</span><input id="health" autocomplete="off"></label>
+<label><span class="lab">기타 요청사항 (선택)</span><input id="etc" autocomplete="off"></label></div><p class="warn" id="dobw"></p></div>
+<div class="box"><h3>개인정보 수집·이용 안내</h3><div class="lines">수집 항목: 아이 이름, 생년월일, 성별, 다니는 기관과 반, 맞벌이 여부, 등원 방법, 요일별 하원 방법, 보호자 성함, 연락처, 건강상 유의사항, 형제·자매 이름과 생년월일, 추천인 이름
+이용 목적: 수강 신청 접수, 반 배정, 시간표 편성, 수업 안내 및 상담, 할인 대상 확인, 수강료 결제 확인
+보유 기간: 수강 종료 후 1년까지 보관 후 파기
+수강 관리와 수강료 청구를 위해 학원관리 프로그램(이코딩)에 등록해 관리합니다.
+동의를 거부하실 수 있으나, 거부 시 수강 신청이 어렵습니다. 만 14세 미만 아동의 정보는 법정대리인(보호자)이 동의합니다.</div>
+<label class="ok"><input type="checkbox" id="c1"><span>개인정보 수집·이용에 동의합니다. (필수)</span></label>
+<label class="ok"><input type="checkbox" id="c2"><span>수업 사진·영상을 학부모 공유와 학원 홍보에 활용하는 데 동의합니다. (선택)</span></label>
+<label class="ok"><input type="checkbox" id="c3"><span>신규 강좌·이벤트 등 홍보 문자와 카카오톡을 받는 데 동의합니다. (선택, 언제든 철회 가능)</span></label></div>
+<button class="go" id="go">신청 내용 확인하기</button><p class="warn" id="gow" role="alert"></p></section>
+</main>
+<aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
+<div id="msg" role="status"></div><dialog id="dlg"></dialog>
+<script>
+/* ===== 자료 (2026-12-31 시간표2, 교습비 시트 기준) =====
+   나이: 4~7세, 8=초1, 9=초2, 10=초3
+   price: 나이 → 주당 횟수 → [교육비, 재료비]
+   s: [요일, 시작, 나이들, 여는 달, 끝나는 달, 협의 중이면 1, 정원]. 요일·시간이 같은 줄은 한 반으로 함께 셉니다. */
+const DATA_VER='2026-12-31-2';
+const RULE={max:20,subj2:3,subj3:10,five:20,org:8,term3:5,term6:10,sib:5,ref:5,
+  months:[1],           /* 신청받는 시작 월. 이 달에 여는 수업만 보입니다 */
+  discountMaterials:true, /* 재료비에도 할인을 적용할지 */
+  bus:[0,35000,30000,20000],busHall:35000};
+/* 6:30~7:30 돌봄·코칭 */
+const CARE={time:'6:30',home:'7:30',
+  free:{3:1,4:2,5:3},   /* 주당 등원일수 → 주당 무료 시간 */
+  extra:5000,weeks:4,   /* 무료 시간을 넘으면 1시간당 금액 × 한 달 주수. extra:null이면 신청 불가 */
+  gap:'block',          /* 5:30 수업(6:30 하원)을 듣지 않는 날: 'block'=신청 불가, 'warn'=신청 가능+안내 */
+  kinds:a=>a<=6?['care']:a===7?['care','coach']:['coach'],
+  care:{n:'돌봄',d:'돌봄, 자율 독서',cap:10,room:'예일'},coach:{n:'코칭',d:'숙제, 자습',cap:15,room:'하버드'}}; /* 교실은 제안 단계 */
+const rep=(ages,p)=>Object.fromEntries(ages.map(a=>[a,p]));
+const E1=99800,B1={1:[79700,0]},B2={2:[168300,0]},B3={2:[168300,0],3:[292300,0]},B123={1:[79700,0],2:[168300,0],3:[292300,0]};
+let CLASSES=[
+{id:'links',c:'eng',n:'링스 영어뮤지컬',d:'춤, 노래, 연기로 키우는 자신감과 발표력',price:rep([6,7,8,9],{1:[E1,0]}),
+ s:[['월','3:30',[8,9],1,99,0,10],['화','3:30',[7,8],1,99,0,10],['금','3:30',[6,7],1,99,0,8]]},
+{id:'pyp',c:'eng',n:'IB영어 (PYP)',d:'영어 원서 독서와 영어 발표',price:rep([6,7,8,9,10],{1:[E1,0]}),
+ s:[['화','3:30',[6],1,99,0,8],['금','4:30',[6],1,99,1,8],['금','3:30',[7],1,99,0,10],['목','4:30',[7],1,99,1,10],['목','3:30',[8,9,10],1,99,0,10],['화','4:30',[8,9,10],1,99,1,10]]},
+{id:'job',c:'eng',n:'영어 직업체험 (원어민)',d:'원어민 선생님과 하는 직업체험',price:{...rep([6,7],{1:[E1,12000]}),...rep([8,9,10],{1:[E1,10200]})},
+ s:[['목','3:30',[6,7],1,99,0,8],['수','3:30',[8,9],1,99,0,10],['목','4:30',[9,10],1,99,1,10]]},
+{id:'jobk',c:'eng',n:'영어 직업체험 (한국인)',d:'한국인 선생님과 영어로 하는 직업체험',ages:'6세~초3',soon:'시간 추후 안내',price:{...rep([6,7],{1:[E1,12000]}),...rep([8,9,10],{1:[E1,10200]})},s:[]},
+{id:'sem',c:'math',n:'대치동 셈수학',d:'연산 수학',price:{5:B2,6:B3,7:B3,8:B2,9:B2},
+ s:[...[['월','5:30'],['화','4:30'],['목','5:30'],['금','4:30']].map(x=>[...x,[5],1,99,0,6]),...[['월','6:30'],['화','5:30'],['목','4:30'],['금','5:30']].map(x=>[...x,[6],1,99,0,8]),...[['월','4:30'],['화','6:30'],['목','6:30'],['금','6:30']].map(x=>[...x,[7],1,99,0,10]),
+  ['월','3:30',[8],1,99,0,10],['금','3:30',[8],1,99,0,10],['화','3:30',[9],1,99,0,10],['목','3:30',[9],1,99,0,10]]},
+{id:'meta',c:'math',n:'메타수학',d:'사고력 수학',price:rep([5,6,7],B2),
+ s:[['수','3:30',[5],1,99,1,6],['목','4:30',[5],1,99,1,6],['금','3:30',[6],1,99,1,8],['수','4:30',[6],1,99,1,8],['화','3:30',[7],1,99,1,10],['금','4:30',[7],1,99,1,10]]},
+{id:'facto',c:'math',n:'플레이팩토',d:'교구를 통한 놀이수학',price:{6:{1:[79700,24000]},7:{1:[79700,20400]}},s:[['목','6:30',[6],1,99,0,8],['목','5:30',[7],1,99,0,10]]},
+{id:'han',c:'kor',n:'메타국어 (한글)',d:'사고력 한글',price:rep([5,6,7,8,9,10],B123),
+ s:[...['화','수','금'].map(d=>[d,'6:30',[5],1,99,0,6]),...['화','수','금'].map(d=>[d,'4:30',[6],1,99,0,8]),...['화','수','금'].map(d=>[d,'5:30',[7],1,99,0,10]),...['화','수','금'].map(d=>[d,'3:30',[8,9,10],1,99,0,10])]},
+{id:'diver',c:'kor',n:'디베르 (독서·토론)',d:'책 읽고 워크북, 토론, 만들기',price:{5:{1:[79700,32500]},6:{1:[79700,26000]},7:{1:[79700,22100]}},s:[['수','5:30',[5],1,99,0,6],['수','6:30',[6],1,99,0,8],['수','4:30',[7],1,99,0,10]]},
+{id:'speech',c:'kor',n:'맛있는 스피치',d:'발표력',price:rep([5,6,7,8],B1),
+ s:[['수','4:30',[5],1,99,0,6],['화','6:30',[6],1,99,0,8],['수','5:30',[6],1,99,0,8],['화','4:30',[7],1,99,0,10],['수','6:30',[7],1,99,0,10],['수','3:30',[8],1,99,0,10]]},
+{id:'pypk',c:'kor',n:'PYP 독서 (한글)',d:'한글 독서와 한글 발표',ages:'7세~초3',soon:'시간 추후 안내',price:rep([7,8,9,10],B1),s:[]},
+{id:'pai',c:'exp',n:'파이보츠 코딩',d:'손으로 움직이는 코딩',price:rep([7,8,9],{1:[79700,30600]}),s:[['수','3:30',[7,8],1,99,0,10],['월','3:30',[8,9],1,99,0,10]]},
+{id:'pe',c:'gym',n:'영어 체육',d:'재키 선생님과 영어로 하는 체육',price:rep([5,6,7,8],{1:[E1,0]}),s:[['목','5:30',[6],1,2,0,8],['목','5:30',[5],2,2,0,8],['목','6:30',[7,8],1,2,0,10]]},
+{id:'tkd',c:'gym',n:'영어 태권도',d:'벤 선생님과 영어로 하는 태권도',price:rep([6,7,8,9],{1:[E1,0]}),s:[['수','4:30',[6,7],1,2,0,8],['수','3:30',[8],1,2,0,10],['수','3:30',[9],2,2,0,10]]},
+{id:'soc',c:'gym',n:'영어 축구',d:'마이크 선생님과 영어로 하는 축구',price:rep([5,6,7],{1:[E1,0]}),s:[['목','3:30',[5],1,99,0,8],['목','4:30',[6,7],1,99,0,8]]},
+{id:'rhy',c:'gym',n:'영어 리듬트레이닝',d:'쏘니 선생님과 하는 리듬 운동',price:rep([6,7,8,9],{1:[E1,0]}),s:[['화','3:30',[7,8],1,99,0,10],['화','4:30',[6,7],1,99,0,10],['화','5:30',[8,9],1,99,0,12]]},
+/* 2월 이후에 여는 수업: 신청받는 시작 월에 2나 3을 넣으면 나타납니다 */
+{id:'cook',c:'exp',n:'아이쿡 요리',d:'주제와 함께 배우는 요리',price:{...rep([6,7],{1:[79700,80000]}),...rep([8,9,10],{1:[79700,68000]})},s:[['금','4:30',[6,7],2,99,0,8],['금','2:30',[8,9],2,99,0,10],['금','3:30',[9,10],2,99,0,10]]},
+{id:'dance',c:'gym',n:'영어 방송댄스',d:'지니 선생님과 배우는 K-Pop 댄스',price:rep([6,7,8,9,10],{1:[E1,0]}),s:[['월','4:30',[6],2,99,0,8],['월','5:30',[7],2,99,0,10],['월','3:30',[8,9,10],2,99,0,10]]},
+{id:'ballet',c:'gym',n:'발레',d:'영어로 하는 발레',ages:'추후 안내',soon:'시간 추후 안내',from:3,price:{},s:[]},
+{id:'march',c:'eng',n:'K-English·파닉스·Pre-IB·TBL',d:'어학원 영어 과정',ages:'추후 안내',soon:'3월 개강 예정',from:3,price:{},s:[]}];
+/* 주1회로 들을 때 나이별로 정해진 요일 (시간표2: 메타 한글 초1 화, 초2 수, 초3 금) */
+const ONCE={han:{8:'화',9:'수',10:'금'}};
+const onceDay=(c,S)=>(ONCE[c.id]||{})[S.age]||'';
+/*DATA-END*/
+const AGE={4:['4세','2024년생'],5:['5세','2023년생'],6:['6세','2022년생'],7:['7세','2021년생'],8:['초1','2020년생'],9:['초2','2019년생'],10:['초3','2018년생']};
+const CAT={eng:'영어',math:'수학',kor:'국어·발표',exp:'요리·코딩',gym:'영어 신체활동 (강당)'},DAYS=['월','화','수','목','금'];
+/* 시트에 연결된 신청 페이지에서는 수업·금액·규칙을 시트 값으로 바꿉니다 */
+function useConfig(b){CLASSES=b.classes;Object.assign(RULE,b.rule);RULE.months=b.months;CARE.free=b.free;CARE.extra=b.over.fee;CARE.weeks=b.over.weeks;CARE.care.cap=b.cap.care;CARE.coach.cap=b.cap.coach}
+/* 신청받는 달에 여는 수업만 보여 줍니다 */
+const shown=c=>c.s.length?c.s.some(x=>RULE.months.some(m=>open_(x,m))):RULE.months.some(m=>m>=(c.from||1));
+const openAges=()=>Object.keys(AGE).map(Number).filter(a=>CLASSES.some(c=>c.s.some(x=>x[2].includes(a)&&RULE.months.some(m=>open_(x,m)))));
+const when=x=>x[0]+' '+x[1]+(x[5]?' (협의)':'');
+/* ===== 계산 ===== */
+const byId=id=>CLASSES.find(c=>c.id===id);
+const mins=t=>{const [h,m]=t.split(':');return h*60+ +m};
+const open_=(s,m)=>m>=(s[3]||1)&&m<=(s[4]||99);
+function sessions(c,S){return c.s.map((s,i)=>({i,d:s[0],t:s[1],tmp:s[5],s})).filter(x=>x.s[2].includes(S.age)&&open_(x.s,S.start))}
+function freqs(c,S){const n=sessions(c,S).length;if(!n)return[];if(c.janOnce&&S.start===1)return[1];
+  const k=Object.keys(c.price[S.age]||{}).map(Number).filter(x=>x<=n);return k.length?k:[Math.min(n,(c.id==='sem'?2:1))]}
+function priceOf(c,S,n){return(c.price[S.age]||{})[n]||null}
+function calc(S){
+  const items=Object.entries(S.sel).filter(([,v])=>v.length).map(([id,v])=>{const c=byId(id),f=freqs(c,S),n=v.length,od=n===1?onceDay(c,S):'',bad=!!od&&c.s[v[0]][0]!==od,ok=f.includes(n)&&!bad,p=ok?priceOf(c,S,n):null;
+    const need=ok?0:f.find(x=>x>n)-n;return{c,n,ok,need,ask:bad?`주1회는 ${od}요일입니다. 바꾸거나 ${need}회 더 선택`:`${need}회 더 선택`,p,sum:p?p[0]+p[1]:0,ss:v.map(i=>c.s[i])}});
+  const days={};items.forEach(x=>x.ss.forEach(s=>{if(!days[s[0]])days[s[0]]=[];days[s[0]].push(x.c.c)}));
+  const nd=Object.keys(days).length,ns=items.filter(x=>x.ok).length;
+  const base=items.reduce((a,x)=>a+x.sum,0),target=RULE.discountMaterials?base:items.reduce((a,x)=>a+(x.p?x.p[0]:0),0);
+  const cand=[];if(nd===5)cand.push(['주5회 등원',RULE.five]);if(ns>=3)cand.push(['세 과목 이상',RULE.subj3]);else if(ns===2)cand.push(['두 과목',RULE.subj2]);
+  if((S.org==='kg'||S.org==='dc')&&S.cls)cand.push([S.org==='kg'?'유치원 원아':'어린이집 원아',RULE.org]);
+  cand.sort((a,b)=>b[1]-a[1]);
+  const extra=[];if(S.sib==='yes'&&S.sibn&&S.sibb)extra.push(['형제할인',RULE.sib]);
+  const r=S.ref==='yes'?[S.ref1,S.ref2].filter(Boolean).length:0;if(r)extra.push([`지인추천 ${r}명`,RULE.ref*r]);
+  if(S.term==='3')extra.push(['3개월 수강',RULE.term3]);
+  const raw=(cand[0]?cand[0][1]:0)+extra.reduce((a,x)=>a+x[1],0),raw2=raw+(S.term==='6'?RULE.term6:0);
+  const r1=Math.min(RULE.max,raw),r2=Math.min(RULE.max,raw2),off=x=>Math.floor(target*x/100/10)*10;
+  const P=plan(S),ride=P.filter(x=>x.ride==='bus'),hallRide=(comeBus(S)?P:ride).some(x=>x.ss.every(y=>y.c.c==='gym'));
+  const cb=comeBus(S),bus=!(ride.length||cb)||!ns||nd===5?0:hallRide?RULE.busHall:RULE.bus[Math.min(ns,3)];
+  const free=CARE.free[nd]||0,used=P.filter(x=>x.care).length,overH=Math.max(0,used-free),over=overH*(CARE.extra||0)*CARE.weeks;
+  return{items,nd,ns,base,cand,extra,raw,raw2,r1,r2,d1:off(r1),d2:off(r2),bus,hallRide,P,ride,cb,free,used,overH,over,first:base-off(r1)+bus+over,next:base-off(r2)+bus+over,tbd:items.filter(x=>x.ok&&!x.p),part:items.filter(x=>!x.ok)}}
+/* 등원: 유치원·어린이집에서 오는 차량은 차량비에 넣지 않고(하원 편도), 학교나 집에서 오는 차량은 넣습니다(왕복) */
+const comes=S=>[...({kg:[['org','유치원에서 학원 차량']],dc:[['org','어린이집에서 학원 차량']],el:[['org','학교에서 학원 차량']]}[S.org]||[]),['home','집에서 학원 차량'],['walk','직접 등원']];
+const come=S=>{const o=comes(S).map(x=>x[0]);return o.includes(S.come)?S.come:S.org&&o[0]==='org'?'org':'walk'};
+const comeText=S=>comes(S).find(x=>x[0]===come(S))[1],comeBus=S=>come(S)==='home'||(S.org==='el'&&come(S)==='org');
+const hm=m=>`${Math.floor(m/60)}:${String(m%60).padStart(2,'0')}`;
+/* 요일별 일정: 하원 시각은 마지막 수업이 끝난 뒤 첫 '30분' (3:30 수업 → 4:30), 돌봄·코칭을 하면 7:30 */
+function plan(S){return DAYS.map(d=>{const ss=Object.entries(S.sel).flatMap(([id,v])=>v.map(i=>({c:byId(id),t:byId(id).s[i][1],d:byId(id).s[i][0]}))).filter(x=>x.d===d).sort((a,b)=>mins(a.t)-mins(b.t));
+  if(!ss.length)return null;const end=Math.max(...ss.map(x=>mins(x.t)))+50,care=S.care[d]||null,late=end>mins(CARE.time);
+  return{d,ss,end,late,care,home:care?CARE.home:hm(Math.ceil((end-30)/60)*60+30),gap:care&&end+10<mins(CARE.time)?hm(end):null,ride:S.walk[d]?'walk':'bus'}}).filter(Boolean)}
+/* 돌봄·코칭을 신청할 수 없으면 이유를 돌려줍니다 */
+function careWhy(S,d){const P=plan(S),x=P.find(p=>p.d===d),free=CARE.free[P.length]||0,used=P.filter(p=>p.care&&p.d!==d).length;
+  if(!x)return`${d}요일에 듣는 수업이 있어야 신청할 수 있습니다.`;if(x.late)return`${d}요일은 6:30 수업이 있어 신청할 수 없습니다.`;
+  if(CARE.gap==='block'&&x.end+10<mins(CARE.time))return'그날 5:30 수업까지 들어야 신청할 수 있습니다.';
+  if(CARE.extra===null&&used>=free)return free?`무료 ${free}시간을 모두 골랐습니다. 다른 요일을 먼저 빼 주세요.`:'일주일에 3일 이상 등원하면 신청할 수 있습니다.';return''}
+/* 이 학년이 돌봄·코칭을 신청할 수 있는 요일 (5:30 수업이 열리는 날) */
+const careDays=S=>DAYS.filter(d=>CARE.gap!=='block'||CLASSES.some(c=>sessions(c,S).some(x=>x.d===d&&x.t==='5:30')));
+/* 과목이 바뀐 뒤 돌봄·코칭과 하원 선택 정리 */
+function tidy(S){const out=[],P=plan(S),free=CARE.free[P.length]||0;
+  for(const d of DAYS){const x=P.find(p=>p.d===d);if(S.care[d]&&(!x||x.late||(CARE.gap==='block'&&x.gap))){delete S.care[d];out.push(d)}if(!x)delete S.walk[d]}
+  if(CARE.extra===null)while(Object.keys(S.care).length>free){const d=DAYS.filter(d=>S.care[d]).pop();delete S.care[d];out.push(d)}
+  return out.length?`과목이 바뀌어 ${out.join('·')}요일 돌봄·코칭을 뺐습니다.`:''}
+const rideKey=S=>come(S)+plan(S).map(x=>x.d+x.home+x.ride).join();
+/* 겹치는 수업 찾기 */
+function clash(S,c,i){const a=c.s[i];for(const[id,v]of Object.entries(S.sel))for(const j of v){const b=byId(id).s[j];if(id===c.id&&j===i)continue;if(a[0]===b[0]&&Math.abs(mins(a[1])-mins(b[1]))<50)return[byId(id),b]}return null}
+function toggle(S,id,i){const c=byId(id),v=S.sel[id]||[];if(v.includes(i)){S.sel[id]=v.filter(x=>x!==i);return''}
+  const f=freqs(c,S),max=Math.max(...f),keep=max===1?[]:v;
+  if(keep.length>=max)return`${c.n}: 주${max}회까지 고를 수 있습니다.`;
+  const T={...S,sel:{...S.sel,[id]:keep}},x=clash(T,c,i);
+  if(x)return`${x[1][0]} ${x[1][1]} ${x[0].n} 수업과 시간이 겹칩니다. 먼저 빼 주세요.`;
+  if(S.care[c.s[i][0]]&&mins(c.s[i][1])+50>mins(CARE.time))return`${c.s[i][0]} 6:30에 ${CARE[S.care[c.s[i][0]]].n}을 신청했습니다. 먼저 빼 주세요.`;
+  S.sel[id]=[...keep,i].sort((a,b)=>DAYS.indexOf(c.s[a][0])-DAYS.indexOf(c.s[b][0]));return''}
+/*CALC-END*/
+</script>
+<script>
+/* 홈페이지에서는 구글 시트에 연결된 주소(API)에서 수업, 금액, 신청 인원을 받아 옵니다. 로그인 정보를 보내지 않으므로 구글 계정과 상관없이 열립니다. */
+const API='https://script.google.com/macros/s/AKfycbwxRcBSqEMSHGKUPjQ9yTkAo3WuMq5jkZjAfcOni3Hc9zE4c2k05Slq8HOqFBWUHclqbw/exec';
+async function api(q,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),body?90000:30000);
+  try{const r=await fetch(API+'?api='+q+'&t='+Date.now(),{credentials:'omit',signal:c.signal,...(body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{})});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
+function main(BOOT){if(BOOT)useConfig(BOOT);const live=!!BOOT;let SEATS=BOOT?.seats||(live?{}:{'rhy|화|3:30':[10,10],'job|목|3:30':[6,8],'coach|목|6:30':[12,15]}); /* 시안에는 예시 인원 */
+const $=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const FIELDS=['cls','sibn','sibb','ref1','ref2','kid','dob','par','tel','tel2','pay','health','etc'];
+const blank=()=>({v:DATA_VER,age:7,start:RULE.months[0],sel:{},org:'',work:'',come:'',sib:'no',ref:'no',term:'1',care:{},walk:{},rideOk:'',sex:''});
+let S={...blank(),sel:{links:[1],sem:[8,9],facto:[1]},org:'kg',work:'yes',cls:'예시반',term:'6',care:{'목':'coach'},walk:{'화':1}},openBill=false,timer;
+const seg=(id,opts,key,num)=>{$(id).innerHTML=opts.map(([v,t,s])=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${String(S[key])===String(v)?' checked':''}><span class="${s?'':'one'}">${t}${s?`<small>${s}</small>`:''}</span></label>`).join('');
+  $(id).onchange=e=>{S[key]=num?+e.target.value:e.target.value;if(num){const had=Object.values(S.sel).some(v=>v.length);S.sel={};S.care={};S.walk={};if(had)say('학년이나 시작 월이 바뀌어 고른 과목을 비웠습니다.')}draw()}};
+const say=t=>{clearTimeout(timer);$('msg').textContent=t;if(t)timer=setTimeout(()=>$('msg').textContent='',4200)};
+const seat=(id,d,t)=>SEATS[[id,d,t].join('|')],isFull=(id,d,t)=>{const q=seat(id,d,t);return!!q&&q[0]>=q[1]};
+const CLOSED='해당 강좌는 수강신청 마감되었습니다.';
+const seatNote=(id,d,t)=>{const q=seat(id,d,t);return!q?'':q[0]>=q[1]?'<small class="shut">수강신청 마감되었습니다</small>':`<small class="few">신청 ${q[0]}/${q[1]}명</small>`};
+/* 고른 강좌 가운데 그사이 마감된 것 */
+const closed=()=>plan(S).flatMap(x=>[...x.ss.filter(y=>isFull(y.c.id,x.d,y.t)).map(y=>`${x.d} ${y.t} ${y.c.n}`),...(x.care&&isFull(x.care,x.d,CARE.time)?[`${x.d} ${CARE.time} ${CARE[x.care].n}`]:[])]);
+/* 열어 둔 화면도 1분마다 신청 인원을 다시 읽습니다 */
+function seatsNow(){if(!live||document.hidden)return;api('seats').then(q=>{if(!q||JSON.stringify(q)===JSON.stringify(SEATS))return;const was=closed().join();SEATS=q;draw();const now=closed().join(', ');if(now&&closed().join()!==was)say(`고르신 강좌가 수강신청 마감되었습니다: ${now}`)}).catch(()=>{})}
+const btn=(c,x,chip)=>{const on=(S.sel[c.id]||[]).includes(x.i),fl=!on&&isFull(c.id,x.d,x.t),no=!fl&&!on&&clash({...S,sel:{...S.sel,...(Math.max(...freqs(c,S))===1?{[c.id]:[]}:{})}},c,x.i);
+  return`<button class="s ${c.c}${no?' no':''}${fl?' shut':''}" data-c="${c.id}" data-i="${x.i}" aria-pressed="${on}">${chip?`${x.d} ${x.t}`:c.n}${chip?'':`<small>${narrow.matches?x.t+' · ':''}${tag(c)}</small>`}${seatNote(c.id,x.d,x.t)}${x.tmp&&!fl?'<small>(협의)</small>':''}</button>`};
+const tag=c=>{const f=freqs(c,S),p=priceOf(c,S,f[0]);return p?`${f[0]>1?`주${f[0]}회 `:''}${(p[0]+p[1]).toLocaleString('ko-KR')}`:'금액 안내 예정'};
+const narrow=matchMedia('(max-width:700px)');
+function table(){const all=[...CLASSES.flatMap(c=>sessions(c,S).map(x=>({c,...x}))),...careDays(S).map(d=>({d,t:CARE.time,care:1}))].sort((a,b)=>mins(a.t)-mins(b.t));
+  $('tth').textContent=`${AGE[S.age][0]} 시간표 · ${S.start}월`;
+  if(narrow.matches)$('tt').innerHTML=DAYS.map(d=>{const l=all.filter(x=>x.d===d);return`<div class="day"><h3>${d}요일</h3><div>${l.map(x=>x.care?careBtns(x.d):btn(x.c,x)).join('')||'<span class="off">수업이 없습니다</span>'}</div></div>`}).join('');
+  else{const ts=[...new Set(all.map(x=>x.t))];$('tt').innerHTML=`<div class="tt"><div class="h"></div>${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${ts.map(t=>`<div class="t">${t}</div>`+DAYS.map(d=>`<div class="c">${all.filter(x=>x.t===t&&x.d===d).map(x=>x.care?careBtns(x.d):btn(x.c,x)).join('')}</div>`).join('')).join('')}</div>`}}
+const careBtns=(d,chip)=>CARE.kinds(S.age).map(k=>{const on=S.care[d]===k,fl=!on&&isFull(k,d,CARE.time),no=!fl&&!on&&careWhy(S,d);return`<button class="s care${no?' no':''}${fl?' shut':''}" data-care="${d}" data-k="${k}" aria-pressed="${on}">${CARE[k].n}${seatNote(k,d,CARE.time)}${chip?'':`<small>${narrow.matches?'6:30 · ':''}${CARE[k].d}</small>`}</button>`}).join('');
+function planView(){const r=calc(S),T=CARE.free;
+  $('come').innerHTML=comes(S).map(([v,t])=>`<label><input type="radio" name="come" id="come-${v}" value="${v}"${come(S)===v?' checked':''}><span class="one">${t}</span></label>`).join('');
+  $('comew').textContent=(come(S)==='walk'?'직접 등원하면 하원 차량을 타는 경우에만 차량비가 있습니다.':comeBus(S)?'등원과 하원을 합친 왕복이 차량비에 포함됩니다. 하원을 직접 하셔도 등원 차량을 타면 차량비가 있습니다.':'등원 차량은 따로 받지 않고, 집으로 가는 하원 차량을 탈 때만 차량비가 있습니다.')+' 요일마다 다르면 기타 요청사항에 적어 주세요.';
+  $('meter').innerHTML=Object.entries(T).map(([n,h])=>`<li class="${r.nd===+n?'on':''}">주${n}회 등원<b>무료 ${h}시간</b>${r.nd===+n?`${r.used}시간 신청함`:'일주일 기준'}</li>`).join('');
+  $('carep').textContent=!careDays(S).length?`돌봄·코칭은 그날 5:30 수업까지 듣는 아이가 신청할 수 있습니다. 지금은 ${AGE[S.age][0]}의 5:30 수업이 없어 신청할 수 있는 요일이 없습니다.`:`그날 5:30 수업까지 듣고 6:30 수업이 없으면 ${CARE.kinds(S.age).map(k=>`${CARE[k].n}(${CARE[k].d}, 정원 ${CARE[k].cap}명)`).join(' 또는 ')}을 신청할 수 있습니다. 신청하면 한 달 동안 바꿀 수 없습니다.${CARE.extra?` 무료 시간을 넘으면 1시간에 ${won(CARE.extra)}이고, 매주 1시간이면 월 ${won(CARE.extra*CARE.weeks)}입니다(${CARE.weeks}주 기준). 주1~2회 등원은 무료 시간이 없습니다.`:''}`;
+  $('plan').innerHTML=r.P.map(x=>{const why=careWhy(S,x.d);return`<div class="pd ${x.ride}"><h3>${x.d}</h3><div><p class="k">수업</p>${x.ss.map(y=>`<p>${y.t} ${y.c.n}</p>`).join('')}</div>
+<div><p class="k">6:30 돌봄·코칭</p>${!x.care&&why?`<p>${x.late?'6:30 수업이 있는 날':why}</p>`:`<div class="chips">${careBtns(x.d,1)}</div>${x.gap?`<p class="warn">수업이 ${x.gap}에 끝나 6:30까지 비는 시간이 있습니다. 학원에서 안내해 드립니다.</p>`:''}`}</div>
+<div><p class="k">하원</p><p class="ride">${x.home} ${x.ride==='bus'?'학원 차량':'직접 하원'}</p><div class="seg">${[['bus','차량 이용'],['walk','직접 하원']].map(([v,t])=>`<label><input type="radio" name="ride-${x.d}" id="ride-${x.d}-${v}" data-ride="${x.d}" value="${v}"${x.ride===v?' checked':''}><span class="one">${t}</span></label>`).join('')}</div></div></div>`}).join('')||'<p class="off">시간표에서 과목을 고르면 요일별 일정이 나옵니다.</p>';
+  $('rok').hidden=!r.P.length;$('c4').checked=!!S.rideOk&&S.rideOk===rideKey(S)}
+let pend=null;
+function careClick(d,k){if(S.care[d]===k){delete S.care[d];return draw()}
+  const why=isFull(k,d,CARE.time)?CLOSED+' 다른 요일을 골라 주세요.':careWhy(S,d);if(why)return say(why);
+  const q=calc(S),more=CARE.extra&&!S.care[d]&&q.used>=q.free?`${q.free?`무료 ${q.free}시간을 넘어`:'무료 시간이 없어'} 월 ${won(CARE.extra*CARE.weeks)}이 추가됩니다.`:'';
+  if(Object.keys(S.care).length){S.care[d]=k;draw();return more&&say(more)}
+  pend=[d,k];$('dlg').innerHTML=`<h2>${CARE[k].n} 신청 안내</h2><p><b>한번 신청하면 한 달 안에는 바꿀 수 없습니다.</b> 요일과 클래스를 확인해 주세요. 신청서를 내기 전까지는 고칠 수 있습니다.</p><p>${d}요일 6:30~7:30 ${CARE[k].n}을 신청하면 하원 시간은 ${CARE.home}이 됩니다.${more?` <b>${more}</b>`:''}</p><p><button class="go" id="careok">확인하고 신청</button></p><button id="close" style="width:100%;min-height:44px">취소</button>`;$('dlg').showModal()}
+function ageText(c){if(c.ages)return c.ages;const a=[...new Set(c.s.filter(s=>RULE.months.some(m=>open_(s,m))).flatMap(s=>s[2]))].sort((x,y)=>x-y);return a.length>1?`${AGE[a[0]][0]}~${AGE[a[a.length-1]][0]}`:AGE[a[0]][0]}
+const fee=q=>won(q[0]+q[1])+(q[1]?` <small>재료비 ${won(q[1])} 포함</small>`:'');
+function list(){$('list').innerHTML=CLASSES.filter(shown).map(c=>{const ss=sessions(c,S),p=c.price[S.age],f=freqs(c,S);let b;
+  if(c.soon)b=`${p?`<div class="p">${Object.entries(p).map(([n,q])=>`주${n}회 ${fee(q)}`).join('<br>')}</div>`:''}<p class="off"><b>${c.soon}</b></p>`;
+  else if(ss.length){const ps=f.map(n=>[n,priceOf(c,S,n)]).filter(x=>x[1]);
+    b=`<div class="p">${ps.length?ps.map(([n,q])=>`주${n}회${n===1&&onceDay(c,S)?` (${onceDay(c,S)}요일)`:''} ${fee(q)}`).join('<br>'):`금액 안내 예정`}</div><div class="chips">${ss.map(x=>btn(c,x,1)).join('')}</div>${ss.every(x=>isFull(c.id,x.d,x.t))?`<p class="warn">${CLOSED}</p>`:''}`}
+  else{const later=c.s.filter(s=>s[2].includes(S.age)&&(s[3]||1)>S.start&&RULE.months.includes(s[3]))[0];b=`<p class="off">${later?`${AGE[S.age][0]} 반은 ${later[3]}월에 시작합니다 (${later[0]} ${later[1]})`:`지금 신청받는 ${AGE[S.age][0]} 반은 없습니다`}</p>`}
+  return`<article class="sub"><header class="${c.c}"><h3>${c.n}</h3><p>${c.d} · ${ageText(c)}</p></header><div class="b">${b}</div></article>`}).join('')}
+function bill(){const r=calc(S),li=(a,b,k='',x='')=>`<li class="${k}"><span>${a}</span><span>${b}</span>${x}</li>`;
+  const cap=r.raw>RULE.max||(S.term==='6'&&r.raw2>RULE.max);
+  const items=r.items.map(x=>{const mar=x.ss.some(s=>s[4]===2)&&x.c.s.find(s=>s[3]===3&&s[2].includes(S.age));
+    return li(`${x.c.n}<small>${x.ss.map(when).join(', ')}${mar?`<br>3월부터 ${mar[0]} ${mar[1]}`:x.ss.some(s=>s[4]===2)?'<br>1~2월 시간표입니다. 3월 시간은 추후 안내':''}</small>`,x.ok?x.p?won(x.sum):'안내 예정':`<span class="m">${x.ask}</span>`,'',`<button class="x" data-rm="${x.c.id}" aria-label="${x.c.n} 빼기">×</button>`)}).join('');
+  const basic=r.cand[0];
+  $('bill').className='bill'+(openBill?' open':'');
+  $('bill').innerHTML=`<button class="top" id="bt" aria-expanded="${openBill}"><span>${S.start}월 납부금액${r.tbd.length?' (금액 미정 과목 제외)':''}</span><b>${won(r.first)}</b><i class="more" style="font-style:normal">${openBill?'접기':'내역'}</i></button><div class="d">${r.items.length?`<ul>${items}</ul><hr><ul>${li('교육비 합계',won(r.base),'sum')}${basic?li(`${basic[0]}<small>기본 할인 중 가장 큰 1개</small>`,`-${basic[1]}%`,'m'):''}${r.extra.map(x=>li(x[0],`-${x[1]}%`,'m')).join('')}${S.term==='6'?li(`6개월 이상 수강<small>${S.start+1}월부터 적용</small>`,`-${RULE.term6}%`,'m'):''}${r.r1?li(`할인액 (${r.r1}%)`,'-'+won(r.d1),'m sum'):''}${r.used?li(`돌봄·코칭<small>주 ${r.used}시간 (무료 ${r.free}시간)${r.over?`<br>초과 ${r.overH}시간 × ${won(CARE.extra)} × ${CARE.weeks}주`:''}</small>`,r.over?won(r.over):'무료'):''}${r.P.length?li(`차량비<small>${r.cb?comeText(S).replace(' 학원 차량',' 등원')+', ':''}${r.ride.length?`차량 하원 ${r.ride.map(x=>x.d).join('·')}`:'모두 직접 하원'}${r.hallRide&&r.nd<5?'<br>강당 프로그램만 듣는 날 있음':''}</small>`,(r.ride.length||r.cb)&&r.nd===5?'무료':won(r.bus)):''}</ul><hr><ul>${li(`${S.start}월 (첫 달)`,won(r.first),'sum')}${li(`${S.start+1}월부터`,won(r.next),'sum')}</ul>${cap?`<p class="n">할인은 모두 합쳐 최대 ${RULE.max}%까지 적용됩니다.</p>`:''}<p class="n">주 ${r.nd}일 등원, ${r.ns}과목. 할인은 학원 확인 뒤 확정됩니다. 개원기념 할인은 1월 말까지입니다.</p>`:'<p class="off">시간표에서 과목을 고르면 금액이 나옵니다.</p>'}</div>`;
+  return r}
+function checks(){const show=(id,on)=>$(id).hidden=!on,w=(id,t)=>$(id).textContent=t;
+  const own=S.org==='kg'||S.org==='dc';show('orgf',!!S.org);w('clsl',own?'이용 반 이름 (예: 장미반)':S.org==='el'?'학교 이름':'기관 이름');show('workw',S.work==='yes');show('sibf',S.sib==='yes');show('reff',S.ref==='yes');
+  w('orgw',own&&!S.cls?'반 이름을 적으시면 할인이 적용됩니다.':'');
+  w('sibw',S.sib==='yes'&&!(S.sibn&&S.sibb)?'형제·자매의 이름과 생년월일을 적으시면 할인이 적용됩니다.':'');
+  w('refw',S.ref==='yes'&&!(S.ref1||S.ref2)?'추천해 주신 분의 이름을 적으시면 할인이 적용됩니다.':'');
+  w('termw',S.term==='1'?'':(S.term==='6'?`6개월 이상 할인 10%는 첫 달에는 적용되지 않고 ${S.start+1}월부터 적용됩니다. `:'')+'중도 환불 시 할인받은 전체 금액을 반환하셔야 합니다.');
+  const y=S.dob&&2028-+S.dob.slice(0,4);w('dobw',y&&y!==S.age?`생년월일로는 ${AGE[y]?.[0]||'다른 학년'}입니다. 위에서 고른 학년(${AGE[S.age][0]})이 맞는지 확인해 주세요.`:'')}
+const save=()=>window.claude?.hot?.snapshot?.(()=>({S}));
+function draw(){const a=document.activeElement,fid=a?.id?.startsWith('ride-')&&a.id,cq=a?.dataset?.care&&`${a.closest('#plan')?'#plan':'#tt'} [data-care="${a.dataset.care}"][data-k="${a.dataset.k}"]`,k=a?.dataset?.c&&[a.dataset.c,a.dataset.i,!!a.closest('#list')];table();list();planView();bill();checks();save();
+  if(k)document.querySelector(`${k[2]?'#list':'#tt'} [data-c="${k[0]}"][data-i="${k[1]}"]`)?.focus({preventScroll:true});if(fid)$(fid)?.focus({preventScroll:true});if(cq)document.querySelector(cq)?.focus({preventScroll:true})}
+function init(){seg('ages',openAges().map(k=>[k,...AGE[k]]),'age',1);seg('starts',RULE.months.map(m=>[m,m+'월']),'start',1);
+  seg('org',[['kg','향기로운유치원'],['dc','향기로운어린이집'],['el','초등학교'],['etc','기타 기관']],'org');seg('work',[['yes','예, 맞벌이입니다'],['no','아니요']],'work');seg('sib',[['no','해당 없음'],['yes','신청']],'sib');seg('ref',[['no','해당 없음'],['yes','신청']],'ref');
+  seg('term',[['1','매월 등록'],['3','3개월 (5%)'],['6','6개월 이상 (10%)']],'term');seg('sex',[['남','남'],['여','여']],'sex');
+  FIELDS.forEach(f=>$(f).value=S[f]||'');draw()}
+$('key').innerHTML=Object.entries(CAT).map(([k,v])=>`<li><i class="${k}"></i>${v}</li>`).join('');
+FIELDS.forEach(f=>$(f).addEventListener('input',e=>{let v=e.target.value.trim();if(f==='tel'||f==='tel2'){const n=v.replace(/\D/g,'').slice(0,11);v=n.length>7?`${n.slice(0,3)}-${n.slice(3,-4)}-${n.slice(-4)}`:n;e.target.value=v}S[f]=v;bill();checks();save()}));
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.c){const q=byId(b.dataset.c).s[+b.dataset.i];if(isFull(b.dataset.c,q[0],q[1])&&!(S.sel[b.dataset.c]||[]).includes(+b.dataset.i))return say(CLOSED+' 다른 시간을 골라 주세요.');const m=toggle(S,b.dataset.c,+b.dataset.i);say(m||tidy(S));draw()}
+  else if(b.dataset.care)careClick(b.dataset.care,b.dataset.k);
+  else if(b.id==='careok'){if(pend)S.care[pend[0]]=pend[1];pend=null;$('dlg').close();draw()}
+  else if(b.dataset.rm){delete S.sel[b.dataset.rm];say(tidy(S));draw()}
+  else if(b.id==='bt'){if(innerWidth<=960){openBill=!openBill;bill();$('bt').focus()}}
+  else if(b.id==='clear'){S=blank();$('c1').checked=$('c2').checked=$('c3').checked=false;$('gow').textContent='';init();$('ages').scrollIntoView({block:'center'})}
+  else if(b.id==='go')submit();else if(b.id==='send')send();else if(b.id==='close')$('dlg').close()});
+document.addEventListener('change',e=>{const d=e.target.dataset?.ride;if(e.target.name==='come'){S.come=e.target.value;draw();$('come-'+S.come).focus({preventScroll:true})}else if(d){if(e.target.value==='walk')S.walk[d]=1;else delete S.walk[d];draw()}else if(e.target.id==='c4'){S.rideOk=e.target.checked?rideKey(S):'';save()}});
+function payload(){const r=calc(S),o={};['age','start','org','work','come','sib','ref','term','sex',...FIELDS].forEach(k=>o[k]=S[k]||'');
+  return{...o,care:S.care,walk:S.walk,sel:Object.fromEntries(Object.entries(S.sel).filter(([,v])=>v.length).map(([id,v])=>[id,v.map(i=>byId(id).s[i].slice(0,2).join(' '))])),c1:$('c1').checked,c2:$('c2').checked,c3:$('c3').checked,rideOk:true,first:r.first,next:r.next}}
+function send(){const b=$('send'),fail=t=>{b.disabled=false;b.textContent='이대로 신청하기';$('sendw').textContent=t};b.disabled=true;b.textContent='신청하는 중입니다';$('sendw').textContent='';
+  api('submit',payload()).then(a=>{if(!a.ok){fail(a.message);return a.full&&seatsNow()}
+    $('dlg').innerHTML=`<h2>신청이 접수되었습니다</h2><p>접수번호 <b>${esc(a.no)}</b></p><p>신청 내용은 문자로 안내해 드립니다. 할인은 학원에서 확인한 뒤 확정됩니다.</p><button class="go" id="close">닫기</button>`;
+    S=blank();['c1','c2','c3'].forEach(i=>$(i).checked=false);init()}).catch(()=>fail('연결이 끊겨 신청되었는지 확인하지 못했습니다. 잠시 뒤 다시 눌러 주세요. 이미 접수된 신청은 두 번 저장되지 않습니다.'))}
+function submit(){const r=calc(S),miss=[];if(!r.ns)miss.push('과목');r.part.forEach(x=>miss.push(`${x.c.n} ${x.ask}`));closed().forEach(x=>miss.push(`${x} 수강신청 마감 (빼고 다른 시간 선택)`));
+  if(r.P.length&&S.rideOk!==rideKey(S))miss.push('등원·하원 확인');
+  if(!S.org)miss.push('지금 다니는 기관');else if(!S.cls)miss.push(S.org==='kg'||S.org==='dc'?'이용 반 이름':S.org==='el'?'학교 이름':'기관 이름');if(!S.work)miss.push('맞벌이 여부');if(S.sib==='yes'&&!(S.sibn&&S.sibb))miss.push('형제·자매 정보');if(S.ref==='yes'&&!(S.ref1||S.ref2))miss.push('추천인 이름');
+  [['kid','아이 이름'],['dob','아이 생년월일'],['sex','아이 성별'],['par','보호자 성함'],['pay','결제 방식']].forEach(([k,t])=>S[k]||miss.push(t));
+  if(!/^010-\d{4}-\d{4}$/.test(S.tel||''))miss.push('보호자 휴대폰(11자리)');if(!$('c1').checked)miss.push('개인정보 수집·이용 동의');
+  $('gow').textContent=miss.length?'확인이 필요합니다: '+miss.join(', '):'';if(miss.length)return;
+  $('dlg').innerHTML=`<h2>신청 내용 확인</h2><dl><dt>아이</dt><dd>${esc(S.kid)} (${AGE[S.age][0]}, ${esc(S.sex)})</dd><dt>다니는 기관</dt><dd>${{kg:'향기로운유치원',dc:'향기로운어린이집',el:'초등학교',etc:'기타 기관'}[S.org]} ${esc(S.cls)}</dd><dt>맞벌이</dt><dd>${S.work==='yes'?'예':'아니요'}</dd><dt>과목</dt><dd>${r.items.map(x=>`${x.c.n} ${x.ss.map(when).join(', ')}`).join('<br>')}</dd><dt>등원</dt><dd>${comeText(S)}</dd><dt>요일별 하원</dt><dd>${r.P.map(x=>`${x.d} ${x.home} ${x.ride==='bus'?'학원 차량':'직접 하원'}${x.care?` (${CARE[x.care].n} 후)`:''}`).join('<br>')}</dd><dt>할인</dt><dd>${r.r1?r.r1+'%':'없음'}${r.r2!==r.r1?`, ${S.start+1}월부터 ${r.r2}%`:''}</dd><dt>${S.start}월 납부</dt><dd><b>${won(r.first)}</b>${r.tbd.length?' (금액 미정 과목 제외)':''}</dd><dt>${S.start+1}월부터</dt><dd>${won(r.next)}</dd></dl>${r.used?`<p><b>돌봄·코칭은 신청 후 한 달 안에는 바꿀 수 없습니다.</b>${r.over?` 무료 시간을 넘은 주 ${r.overH}시간은 월 ${won(r.over)}입니다.`:''}</p>`:''}${live?`<p class="warn" id="sendw" role="alert"></p><button class="go" id="send"${BOOT.mode==='마감'?' disabled':''}>${BOOT.mode==='마감'?'신청 마감':'이대로 신청하기'}</button><button id="close" style="width:100%;min-height:44px">고치기</button>`:'<p>시안이라 여기까지만 보입니다. 이 신청은 저장되지 않았습니다.</p><button class="go" id="close">닫기</button>'}`;$('dlg').showModal()}
+narrow.addEventListener('change',draw);if(live){setInterval(seatsNow,60000);document.addEventListener('visibilitychange',seatsNow)}
+if(live){S=blank();$('demo').hidden=BOOT.mode==='접수';$('demot').textContent=BOOT.mode==='마감'?'지금은 신청을 받지 않습니다.':'시험 중입니다. 여기서 낸 신청은 시트에 "시험"으로 저장됩니다.'}
+const start=d=>{if(d?.S?.v===DATA_VER)S={...blank(),...d.S};init()};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data)}
+if(!API)main(null);
+else{const d=document,w=d.getElementById('wait'),load=()=>{d.body.classList.add('wait');w.hidden=false;w.innerHTML='<h1>향기로운어학원 수강신청</h1><p role="status">수업 정보를 불러오는 중입니다. 몇 초만 기다려 주세요.</p>';
+  api('boot').then(b=>{if(!b||!b.classes)throw new Error('준비 중');w.hidden=true;d.body.classList.remove('wait');main(b)}).catch(e=>{console.error(e);w.hidden=false;d.body.classList.add('wait');w.innerHTML='<p role="alert">신청 페이지를 불러오지 못했습니다. 잠시 뒤 다시 눌러 주세요.</p><button class="go" id="again">다시 불러오기</button><p>계속 열리지 않으면 010-8689-7851로 연락해 주세요.</p>';d.getElementById('again').onclick=load})};load()}
+</script></body></html>
