@@ -250,7 +250,7 @@ function toggle(S,id,i){const c=byId(id),v=S.sel[id]||[];if(v.includes(i)){S.sel
 </script>
 <script>
 /* 홈페이지에서는 구글 시트에 연결된 주소(API)에서 수업, 금액, 신청 인원을 받아 옵니다. 로그인 정보를 보내지 않으므로 구글 계정과 상관없이 열립니다. */
-const API='https://script.google.com/macros/s/AKfycbwxRcBSqEMSHGKUPjQ9yTkAo3WuMq5jkZjAfcOni3Hc9zE4c2k05Slq8HOqFBWUHclqbw/exec';
+const API='https://script.google.com/macros/s/AKfycbwJb2T3Siphv1yROdZg1mImCTvYRKT9uOycbnxykBfGUYj7vN1cnUM7ylnQOBEpIpIVig/exec';
 async function api(q,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),body?90000:30000);
   try{const r=await fetch(API+'?api='+q+'&t='+Date.now(),{credentials:'omit',signal:c.signal,...(body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{})});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
 function main(BOOT){if(BOOT)useConfig(BOOT);const live=!!BOOT;let SEATS=BOOT?.seats||(live?{}:{'rhy|화|3:30':[10,10],'job|목|3:30':[6,8],'coach|목|6:30':[12,15]}); /* 시안에는 예시 인원 */
