@@ -633,6 +633,18 @@ nav.main a.nav-trial{color:#fff;background:var(--red);border-radius:99px;padding
 .ptab{width:100%;border-collapse:collapse;font-size:14px;margin:0 0 8px}.ptab th{background:var(--navy);color:#fff;padding:7px 4px}.ptab td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:center}.ptab td:nth-child(3){white-space:nowrap}.pnote{font-size:13.5px;color:var(--muted);margin:0 0 18px}
 /* facility gallery + lightbox */
 .fgal{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fgal a{display:block;text-decoration:none;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(26,35,66,.07)}.fgal img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}.fgal span{display:block;padding:8px 12px 10px;font-weight:700;font-size:14.5px}.fgal a:hover{box-shadow:0 12px 26px rgba(26,35,66,.18)}.fgal+.space-pts{margin-top:22px}
+.evp{position:fixed;inset:0;z-index:150;background:rgba(14,20,41,.72);display:none;align-items:center;justify-content:center;padding:10px}.evp.show{display:flex}
+.evp .bx{outline:0;background:#fff;border-radius:20px;width:100%;max-width:800px;max-height:100%;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.35);word-break:keep-all;text-align:center}
+.evp .evpic{overflow:auto;background:#F7F4EF;-webkit-overflow-scrolling:touch}.evp .evpic button{display:block;width:100%;border:0;padding:0;margin:0;background:none;cursor:zoom-in}.evp .evpic img{display:block;width:100%;height:auto}
+.evp .evpic.zoom button{width:220%;cursor:zoom-out}
+.evp .note{margin:0;padding:10px 16px;background:#FFF3C4;color:var(--navy);font-weight:900;font-size:17px;line-height:1.4}
+.evp .hd{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px}.evp .hd h2{margin:0;font-size:clamp(21px,3.6vw,30px);letter-spacing:-.03em;color:#3E5545;white-space:nowrap}.evp .hd em{font-style:normal;color:#E8866A}.evp .hd span{background:#E8876C;color:#fff;font-weight:700;font-size:14px;border-radius:99px;padding:6px 12px;white-space:nowrap}
+.evp .txt{padding:14px 20px 0;color:var(--ink)}.evp .txt p{margin:0}.evp .txt b{color:#C0322B}.evp .nb{white-space:nowrap}.evp .lead1{font-size:18px;line-height:1.5;font-weight:700}
+.evp ul{list-style:none;margin:12px 0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.evp li{background:#EEF3E6;border-radius:12px;padding:8px 2px;font-weight:900;font-size:16px;line-height:1.4;white-space:nowrap}.evp li i{display:block;font-style:normal;font-weight:700;font-size:14px;color:#43702F}
+.evp .bag{font-size:17px;line-height:1.5}.evp .sm{font-size:14px;color:var(--muted);line-height:1.6}
+.evp .go{display:block;margin:14px 20px 0;background:#FEE500;color:#191600;border-radius:99px;padding:14px;font-weight:900;font-size:18px;text-decoration:none}
+.evp .ft{display:flex;position:sticky;bottom:0;background:#fff;margin-top:12px;border-top:1px solid var(--line)}.evp .ft button{flex:1;font:inherit;font-weight:700;font-size:16px;min-height:52px;border:0;background:none;color:var(--ink);cursor:pointer;white-space:nowrap}.evp .ft button+button{border-left:1px solid var(--line)}
+@media(max-width:600px){.evp .hd{padding:12px 14px}.evp .hd span{font-size:12.5px;padding:5px 9px}.evp .txt{padding:12px 14px 0}.evp .lead1{font-size:16px}.evp .pc{display:none}.evp ul{grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.evp li{grid-column:span 2;padding:6px 2px;font-size:15px}.evp li:nth-child(n+4){grid-column:span 3}.evp .note{font-size:16px;padding:8px 12px}.evp .bag{font-size:15.5px}.evp .go{margin:12px 14px 0;padding:12px}.evp .ft{margin-top:12px}}
 .lb{position:fixed;inset:0;z-index:140;background:rgba(10,14,28,.94);display:none;flex-direction:column}.lb.show{display:flex}
 .lb .top{display:flex;justify-content:space-between;align-items:center;color:#fff;padding:10px 14px;font-weight:700}.lb button{font:inherit;font-weight:900;border:0;background:#fff;color:var(--navy);border-radius:99px;cursor:pointer;min-width:48px;height:48px;padding:0 16px}
 .lb .stage{flex:1;min-height:0;overflow:auto;display:flex}.lb .stage img{margin:auto;max-width:100%;max-height:100%;cursor:zoom-in}.lb.zoom .stage img{max-width:none;max-height:none;width:auto;height:min(1080px,100%);min-width:200%;min-height:0;height:auto;cursor:zoom-out}
@@ -1083,7 +1095,7 @@ nav.main a.nav-trial{color:#fff;background:var(--red);border-radius:99px;padding
     <ul class="glist">
       <li><b>결제 방법</b> 가급적 계좌 입금을 부탁드려요. 어려우시면 학원에서 카드로, 두 방법 모두 어려우시면 휴대폰으로 결제 링크를 보내 드려요.</li>
       <li><b>현금영수증</b> 1월 11일(월) 이후 자동 발행을 시작할 예정이에요. 그 전에 입금하신 분은 학원에서 직접 발행해 드려요.</li>
-      <li><b>첫 달 수강 이벤트</b> 수강 과목 수에 따라 향기로운어학원 굿즈를 누적으로 드려요. 1과목 지우개, 2과목 연필세트, 3과목 필통, 4과목 신발주머니, 5과목 이상 가방까지. 1월 중 드릴 예정이에요.</li>
+      <li><b>첫 달 수강 이벤트</b> 1월 3일(일)까지 수강신청을 완료하시면 과목 수에 따라 향기로운어학원 굿즈를 누적으로 드려요. 1과목 지우개, 2과목 연필세트, 3과목 키링, 4과목 필통, 5과목 신발주머니. 1·2월 연속 수강 시 가방도 드려요(2월 등록 후 지급). 지급 예정일은 1월 말이고, 디자인은 일부 변경될 수 있어요.</li>
     </ul>
     <p style="margin:22px 0 0"><a class="btn btn-primary" href="apply/">▶ 1월 수업 수강신청</a></p>
 
@@ -1356,6 +1368,35 @@ nav.main a.nav-trial{color:#fff;background:var(--red);border-radius:99px;padding
 </div>
 
 
+<!-- 첫 화면 팝업. 그림 교체: img/popup/ 에 새 이름으로 올리고 src 변경(data-id도 바꾸면 '오늘 하루 보지 않기'를 누른 분께도 다시 보임). data-end(한국 시간)부터 자동으로 안 뜸 -->
+<div class="evp" id="evp" data-id="event-0101" data-end="2027-01-04T00:00:00+09:00" role="dialog" aria-modal="true" aria-label="조기수강신청 이벤트 안내"><div class="bx" id="evpB" tabindex="-1">
+  <div class="hd"><h2>조기수강신청 <em>이벤트</em></h2><span>지급 예정일 1월 말</span></div>
+  <div class="evpic" id="evpS"><button type="button" id="evpZ" aria-label="사진 크게 보기"><img data-src="img/popup/event-0101.jpg" width="790" height="252" alt="향기로운어학원 로고가 들어간 가방, 신발주머니, 필통, 연필세트, 지우개, 키링 디자인"></button></div>
+  <p class="note">디자인은 일부 변경될 수 있습니다</p>
+  <div class="txt"><p class="lead1"><b>1월 3일(일)까지</b> 수강신청을 완료하신 분께<br class="pc"> <span class="nb">과목 수에 따라</span> 굿즈를 드립니다 <span class="nb">(누적 지급)</span></p>
+    <ul><li><i>1과목</i>지우개</li><li><i>2과목</i>연필세트</li><li><i>3과목</i>키링</li><li><i>4과목</i>필통</li><li><i>5과목</i>신발주머니</li></ul>
+    <p class="bag"><strong>1·2월 연속 수강 시 가방</strong> <span class="nb">(2월 등록 후 지급)</span></p>
+    <p class="sm">사진 속 일부 물품은 지급 품목이 아닙니다</p></div>
+  <a class="go" href="apply/">수강신청 하기</a>
+  <div class="ft"><button type="button" id="evpD">오늘 하루 보지 않기</button><button type="button" id="evpX">닫기</button></div>
+</div></div>
+<script>
+(function(){
+  var b=document.getElementById('evp'),k='evp-'+b.dataset.id,S=document.getElementById('evpS');
+  var day=function(){return new Date(Date.now()+324e5).toISOString().slice(0,10)};
+  if(Date.now()>=Date.parse(b.dataset.end))return;
+  try{if(localStorage.getItem(k)===day())return}catch(e){}
+  var im=b.querySelector('img'),prev;
+  var close=function(){b.classList.remove('show');document.body.style.overflow='';document.removeEventListener('keydown',key);if(prev&&prev.focus)prev.focus()};
+  var key=function(e){if(e.key==='Escape')close();if(e.key==='Tab'){var f=b.querySelectorAll('button,a'),l=f[f.length-1];if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();l.focus()}else if(!e.shiftKey&&document.activeElement===l){e.preventDefault();f[0].focus()}}};
+  im.onload=function(){prev=document.activeElement;b.classList.add('show');document.body.style.overflow='hidden';document.addEventListener('keydown',key);document.getElementById("evpB").focus({preventScroll:true})};
+  im.src=im.dataset.src;
+  document.getElementById('evpX').onclick=close;
+  document.getElementById('evpD').onclick=function(){try{localStorage.setItem(k,day())}catch(e){}close()};
+  b.onclick=function(e){if(e.target===b)close()};
+  document.getElementById('evpZ').onclick=function(){var z=S.classList.toggle('zoom');S.scrollLeft=z?(S.scrollWidth-S.clientWidth)/2:0};
+})();
+</script>
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="시설 사진 크게 보기"><div class="top"><span id="lbC"></span><button type="button" id="lbX" aria-label="닫기">닫기 ✕</button></div><div class="stage" id="lbS"><img id="lbI" alt=""></div><div class="bot"><button type="button" id="lbP" aria-label="이전 사진">←</button><span>사진을 누르면 더 크게 볼 수 있어요</span><button type="button" id="lbN" aria-label="다음 사진">→</button></div></div>
 <div class="nview" id="nview" role="dialog" aria-modal="true" aria-label="카드뉴스 보기"><div class="box"><button class="x" type="button" id="nX" aria-label="닫기">×</button><img id="nImg" alt=""><div class="ctrl"><button type="button" id="nP">← 이전</button><span id="nC"></span><button type="button" id="nN">다음 →</button></div></div></div>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle">
