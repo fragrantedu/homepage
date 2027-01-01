@@ -61,7 +61,7 @@ section{margin-bottom:44px}h2{font-size:28px;margin-bottom:6px}section>p{margin:
 .f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid #a9a294;border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
 .f small{color:var(--sub);font-size:13px}.warn{color:#a8341d;font-size:14px;margin:8px 0 0}.warn:empty{display:none}.payinfo{margin:0;padding:14px 16px;border-radius:12px;background:#f0ebde;font-size:15px}.payinfo p{margin:0 0 6px}.payinfo p:last-child{margin:0}.payinfo b{font-size:18px;word-break:keep-all}.payinfo[hidden]{display:none}.rnote{margin-top:10px;padding:10px 12px;border:1.5px solid #a8341d;border-radius:10px;background:#fff}.rnote strong{display:block;color:#a8341d}.payinfo dl{margin:0 0 10px}#accno{white-space:nowrap}.sendbtns{display:flex;gap:8px;margin:0 0 8px}.sendbtns>*{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#35503f;color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}#copied:empty{display:none}.note{font-size:14px;color:#a8341d;margin:8px 0 0}
 .meter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}.meter li{flex:1 1 130px;background:#efe7d6;border-radius:12px;padding:10px 14px;font-size:14px}.meter b{display:block;font:400 22px/1.2 Jua,sans-serif}.meter .on{background:var(--deep);color:#fff}
-.plan{display:grid;gap:10px}.ptest{margin:10px 0 14px;padding:12px 14px;border:1.5px solid #5b83c4;border-radius:12px;background:#eef4ff;font-size:15px}.ptest strong{color:#274f91}.ptest p{margin:2px 0 6px;color:var(--sub);font-size:14px}.ptest ul{margin:0;padding-left:18px}.ptest li{margin:3px 0}.cn{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f0ebde;font-size:15px}.cn.on{border:1.5px dashed #b8a988}.rh{font-weight:700;color:var(--deep)!important}.tt .rc,.tt .rh{background:#eef3ec;border-top:2px solid var(--deep)}.rd b{display:block;font:400 24px/1.2 Jua,sans-serif;color:var(--deep);text-align:center}.rd.walk b{color:#a8341d}.rd .seg{display:grid;gap:4px;margin-top:4px}.rd .seg span{padding:10px 4px;font-size:14px}.rl{display:flex!important;align-items:center;gap:12px!important;margin-top:6px;padding:8px 12px;border-radius:12px;background:#eef3ec}.rl>span{font-weight:700}.rl .rd{display:flex!important;flex:1;align-items:center;justify-content:space-between;gap:10px}.rl .rd .seg{display:flex!important;margin:0;gap:4px!important}.rl .rd .seg span{padding-inline:10px}.sumr{list-style:none;margin:0 0 6px;padding:14px 16px;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px}.sumr b{display:inline-block;width:28px;color:var(--deep)}.sumr small{margin-left:8px;color:var(--sub)}.sumr .walk{color:#a8341d}
+.plan{display:grid;gap:10px}.f .dobw{grid-column:1/-1;margin:0;font-size:15px;font-weight:700}.ptest{margin:10px 0 14px;padding:12px 14px;border:1.5px solid #5b83c4;border-radius:12px;background:#eef4ff;font-size:15px}.ptest strong{color:#274f91}.ptest p{margin:2px 0 6px;color:var(--sub);font-size:14px}.ptest ul{margin:0;padding-left:18px}.ptest li{margin:3px 0}.cn{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f0ebde;font-size:15px}.cn.on{border:1.5px dashed #b8a988}.rh{font-weight:700;color:var(--deep)!important}.tt .rc,.tt .rh{background:#eef3ec;border-top:2px solid var(--deep)}.rd b{display:block;font:400 24px/1.2 Jua,sans-serif;color:var(--deep);text-align:center}.rd.walk b{color:#a8341d}.rd .seg{display:grid;gap:4px;margin-top:4px}.rd .seg span{padding:10px 4px;font-size:14px}.rl{display:flex!important;align-items:center;gap:12px!important;margin-top:6px;padding:8px 12px;border-radius:12px;background:#eef3ec}.rl>span{font-weight:700}.rl .rd{display:flex!important;flex:1;align-items:center;justify-content:space-between;gap:10px}.rl .rd .seg{display:flex!important;margin:0;gap:4px!important}.rl .rd .seg span{padding-inline:10px}.sumr{list-style:none;margin:0 0 6px;padding:14px 16px;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px}.sumr b{display:inline-block;width:28px;color:var(--deep)}.sumr small{margin-left:8px;color:var(--sub)}.sumr .walk{color:#a8341d}
 .ok{display:flex;gap:10px;align-items:start;min-height:44px;padding:8px 0}.ok input{width:22px;height:22px;flex:none;margin:1px 0;accent-color:var(--coral)}
 .bill{position:sticky;top:16px;background:var(--card);border:2px solid var(--deep);border-radius:18px;overflow:hidden;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
 .bill .top{background:var(--deep);color:#fff;padding:14px 18px;width:100%;text-align:left;cursor:default}
@@ -114,12 +114,13 @@ body{padding-bottom:104px}}
 <section id="who"><h2>신청 정보</h2><div class="box"><div class="f">
 <label><span class="lab">아이 이름</span><input id="kid" autocomplete="off"></label>
 <label><span class="lab">아이 생년월일</span><input id="dob" type="date" min="2014-01-01" max="2026-12-31"></label>
+<p class="warn dobw" id="dobw" role="alert"></p>
 <div><span class="lab">아이 성별</span><div class="seg" id="sex"></div></div>
 <label><span class="lab">보호자 성함</span><input id="par" autocomplete="name"></label>
 <label><span class="lab">보호자 휴대폰</span><input id="tel" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000"></label>
 <label><span class="lab">비상 연락처 (선택)</span><input id="tel2" type="tel" inputmode="numeric" autocomplete="off"></label>
 <label><span class="lab">알레르기·건강상 유의사항 (선택)</span><input id="health" autocomplete="off"></label>
-<label><span class="lab">기타 요청사항 (선택)</span><input id="etc" autocomplete="off"></label></div><p class="warn" id="dobw"></p></div>
+<label><span class="lab">기타 요청사항 (선택)</span><input id="etc" autocomplete="off"></label></div></div>
 <div class="box"><h3>개인정보 수집·이용 안내</h3><div class="lines">수집 항목: 아이 이름, 생년월일, 성별, 다니는 기관과 반, 맞벌이 여부(선택), 등원 방법, 요일별 하원 방법, 집 주소, 차량 하원 장소, 보호자 성함, 연락처, 건강상 유의사항, 형제·자매 이름과 생년월일, 추천인 이름, 결제 방식, 현금영수증 발급 번호, 남겨 주신 의견
 이용 목적: 수강 신청 접수, 반 배정, 시간표 편성, 차량 배치와 등·하원 안내, 수업 안내 및 상담, 할인 대상 확인, 수강료 결제 확인, 결제 링크 발송, 현금영수증 발급
 보유 기간: 수강 종료 후 1년까지 보관 후 파기
@@ -132,14 +133,14 @@ body{padding-bottom:104px}}
 </section>
 <section id="payt"><h2>결제하기</h2><p class="amt" id="amt"></p><div class="payinfo" id="payask"><p>가급적 <strong>계좌 입금</strong>을 부탁드립니다. 입금이 어려우신 분은 학원에서 카드로 결제하실 수 있습니다.</p><p>두 방법 모두 어려우신 분은 비대면 결제(휴대폰으로 결제 링크 전송)를 선택해 주세요.</p></div>
 <div class="gow" id="gow" role="alert"></div>
-<div class="pays"><div class="box"><button class="go" data-pay="계좌 입금">송금 (현금영수증 자동발행)</button><p>신청 내용을 확인하시면 계좌번호와 송금 화면이 나옵니다.</p><div id="rnote"></div><div class="f" style="grid-template-columns:1fr"><label id="rcpf"><span class="lab">현금영수증 받을 번호 (선택)</span><input id="rcp" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="rcph"><small id="rcph">비워 두시면 보호자 휴대폰 번호로 발급합니다. 다른 휴대폰 번호나 사업자등록번호만 적어 주세요.</small></label></div></div>
+<div class="pays"><div class="box"><button class="go" data-pay="계좌 입금">송금 (현금영수증 자동발행)</button><p>신청 내용을 확인하시면 계좌번호와 송금 화면이 나옵니다.</p><div id="rnote"></div><div class="f" style="grid-template-columns:1fr"><label id="rcpf"><span class="lab">현금영수증 받을 번호 (선택)</span><input id="rcp" inputmode="numeric" autocomplete="off" maxlength="14" aria-describedby="rcph"><small id="rcph">위에 적으신 보호자 휴대폰 번호가 들어 있습니다. 다른 번호로 받으시려면 지우고 휴대폰 번호나 사업자등록번호를 적어 주세요.</small></label></div></div>
 <div class="box"><button class="go" data-pay="현장 카드결제">현장결제 (카드)</button><p>학원에 오셔서 카드로 결제해 주세요.</p></div>
 <div class="box"><button class="go" data-pay="비대면 결제">비대면결제 요청 (카드 결제 링크 문자발송 요청)</button><p>연휴인 관계로 아직 자동 연결이 되지 않아, 확인 후 문자를 보내드립니다.</p></div></div>
 <p>버튼을 누르면 신청 내용과 금액을 먼저 보여 드리고, 그 화면에서 신청하셔야 접수됩니다.</p><button class="kbtn" id="kidagain" hidden>방금 신청한 아이 시간표 다시 보기</button></section>
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='aeae70b627'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='7ebfcb1294'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
@@ -370,7 +371,9 @@ function checks(){const show=(id,on)=>$(id).hidden=!on,w=(id,t)=>$(id).textConte
   w('sibw',S.sib==='yes'&&!(S.sibn&&S.sibb)?'형제·자매의 이름과 생년월일을 적으시면 할인이 적용됩니다.':'');
   w('refw',S.ref==='yes'&&!(S.ref1||S.ref2)?'추천해 주신 분의 이름을 적으시면 할인이 적용됩니다.':'');
   w('termw',S.term==='1'?'':(S.term==='6'?`6개월 이상 할인 10%는 첫 달에는 적용되지 않고 ${S.start+1}월부터 적용됩니다. `:'')+'중도 환불 시 할인받은 전체 금액을 반환하셔야 합니다.');
-  const y=S.dob&&2027-+S.dob.slice(0,4);w('dobw',y&&y!==S.age?`생년월일로는 ${AGE[y]?.[0]||'다른 학년'}입니다. 위에서 고른 학년(${AGE[S.age][0]})이 맞는지 확인해 주세요.`:'')}
+  w('dobw',dobBad())}
+/* 처음에 고른 학년과 생년월일의 태어난 해가 다르면 알려 줍니다 */
+const dobBad=()=>{const b=+(S.dob||'').slice(0,4),y=2027-b;return b>1900&&y!==S.age?`오류: 처음에 고르신 학년은 ${AGE[S.age][0]}(${AGE[S.age][1]})인데, 적으신 생년월일은 ${b}년생${AGE[y]?`(${AGE[y][0]})`:''}입니다. 생년월일을 고치시거나 맨 위에서 학년을 다시 골라 주세요.`:''};
 const save=()=>window.claude?.hot?.snapshot?.(()=>({S}));
 function draw(){const a=document.activeElement,cq=a?.dataset?.care&&`#tt [data-care="${a.dataset.care}"][data-k="${a.dataset.k}"][data-j="${a.dataset.j}"]`,fid=/^go-/.test(a?.id||'')&&a.id,k=a?.dataset?.c&&[a.dataset.c,a.dataset.i,!!a.closest('#list')];table();list();planView();bill();checks();save();
   if(k)document.querySelector(`${k[2]?'#list':'#tt'} [data-c="${k[0]}"][data-i="${k[1]}"]`)?.focus({preventScroll:true});if(fid)$(fid)?.focus({preventScroll:true});if(cq)document.querySelector(cq)?.focus({preventScroll:true});}
@@ -379,7 +382,9 @@ function init(){seg('ages',openAges().map(k=>[k,...AGE[k]]),'age',1);seg('starts
   seg('term',[['1','매월 등록'],['3','3개월 (5%)'],['6','6개월 이상 (10%)']],'term');seg('same',[['yes','네, 같습니다'],['no','아니요, 다릅니다']],'same');seg('sex',[['남','남'],['여','여']],'sex');
   FIELDS.forEach(f=>$(f).value=S[f]||'');draw()}
 $('rnote').innerHTML=RNOTE;$('key').innerHTML=Object.entries(CAT).map(([k,v])=>`<li><i class="${k}"></i>${v}</li>`).join('');
-FIELDS.forEach(f=>$(f).addEventListener('input',e=>{let v=e.target.value.trim();if(f==='tel'||f==='tel2'){const n=v.replace(/\D/g,'').slice(0,11);v=n.length>7?`${n.slice(0,3)}-${n.slice(3,-4)}-${n.slice(-4)}`:n;e.target.value=v}S[f]=v;bill();checks();save()}));
+FIELDS.forEach(f=>$(f).addEventListener('input',e=>{let v=e.target.value.trim();if(f==='tel'||f==='tel2'){const n=v.replace(/\D/g,'').slice(0,11);v=n.length>7?`${n.slice(0,3)}-${n.slice(3,-4)}-${n.slice(-4)}`:n;e.target.value=v}S[f]=v;if(f==='rcp')S.rcpOwn=1;else if(f==='tel'&&!S.rcpOwn)S.rcp=$('rcp').value=v;bill();checks();save()}));
+/* 현금영수증 번호는 보호자 휴대폰 번호를 따라가고, 직접 고치면 그대로 둡니다. 비운 채 나가면 다시 휴대폰 번호로 채웁니다. */
+$('rcp').addEventListener('change',()=>{if(!S.rcp){S.rcpOwn=0;S.rcp=$('rcp').value=S.tel||''}});
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
   if(b.dataset.care)careClick(b.dataset.care,b.dataset.k,+b.dataset.j);
   else if(b.dataset.c){const q=byId(b.dataset.c).s[+b.dataset.i];if(isFull(b.dataset.c,q[0],q[1])&&!(S.sel[b.dataset.c]||[]).includes(+b.dataset.i))return say(CLOSED+' 다른 시간을 골라 주세요.');const was=plan(S),m=toggle(S,b.dataset.c,+b.dataset.i),on=(S.sel[b.dataset.c]||[]).includes(+b.dataset.i);say(m||tidy(S,was)||(on?left(b.dataset.c,q[0],q[1]):''));draw()}
@@ -413,7 +418,7 @@ function missing(pay){const r=calc(S),m=[],add=(t,id)=>m.push([t,id]);if(!r.ns)a
   if((S.addr||'').length<5)add('집 주소','addr');if(needAddr(r)){if(!S.same)add('차량 하원 장소가 집 주소와 같은지','same');else if(S.same==='no'&&(S.drop||'').length<2)add('차량 하원 장소','drop')}
   if(r.P.length&&S.rideOk!==rideKey(S))add('등원·하원 확인 (체크)','c4');
   if(S.sib==='yes'&&!(S.sibn&&S.sibb))add('형제·자매 정보',S.sibn?'sibb':'sibn');if(S.ref==='yes'&&!(S.ref1||S.ref2))add('추천인 이름','ref1');
-  [['kid','아이 이름'],['dob','아이 생년월일'],['sex','아이 성별'],['par','보호자 성함']].forEach(([k,t])=>S[k]||add(t,k));
+  [['kid','아이 이름'],['dob','아이 생년월일'],['sex','아이 성별'],['par','보호자 성함']].forEach(([k,t])=>S[k]||add(t,k));if(dobBad())add(`아이 생년이 처음에 고른 학년(${AGE[S.age][1]})과 다름`,'dob');
   if(!/^010-\d{4}-\d{4}$/.test(S.tel||''))add('보호자 휴대폰(11자리)','tel');if(!$('c1').checked)add('개인정보 수집·이용 동의','c1');if(pay==='계좌 입금'&&!rcpOk())add('현금영수증 번호(휴대폰 번호나 사업자등록번호)','rcp');return m}
 function gowShow(m){$('gow').innerHTML=m.length?`<p>결제하시기 전에 확인이 필요합니다. 누르시면 그 자리로 갑니다.</p>${m.map(x=>`<button type="button" data-go="${x[1]}">${esc(x[0])}</button>`).join('')}`:''}
 function submit(pay){S.pay=pay;const m=missing(pay),r=calc(S);gowShow(m);if(m.length){$('gow').scrollIntoView({block:'center'});return}
