@@ -287,7 +287,7 @@ const seatNote=(id,d,t)=>isFull(id,d,t)?'<small class="shut">현재 마감되었
 /* 결제 방식별 안내. 입금 계좌는 구글시트 설정 탭에서 가져옵니다 */
 const BANK=live?BOOT.bank||'':'국민은행 000-000-000000 예금주';
 /* 현금영수증 공지. 시트 설정 탭의 '현금영수증 안내'가 있으면 그 글을 보여 줍니다. 'ㅇㅇ: 내용'처럼 적으면 앞부분이 굵게 나옵니다. */
-const RNOTE=(t=>{if(!t)return'';const m=t.match(/^(.{1,30}?): (.+)$/s);return`<div class="rnote">${m?`<strong>${esc(m[1])}</strong>${esc(m[2])}`:esc(t)}</div>`})(live&&BOOT.rcpNote!==undefined?BOOT.rcpNote:'현금영수증 자동 발행 (준비 중): 지금은 자동으로 발행되지 않습니다. 1월 4일(월) 이후 시스템 확인을 마치면 시작되며, 그 전에 입금하신 분의 현금영수증은 한꺼번에 발행해 드립니다.');
+const RNOTE=(t=>{if(!t)return'';const m=t.match(/^(.{1,30}?): (.+)$/s);return`<div class="rnote">${m?`<strong>${esc(m[1])}</strong>${esc(m[2])}`:esc(t)}</div>`})(live&&BOOT.rcpNote!==undefined?BOOT.rcpNote:'현금영수증 자동 발행 (준비 중): 지금은 자동으로 발행되지 않습니다. 1월 11일(월) 이후 시스템 확인을 마치면 시작될 예정이며, 그 전에 입금하신 분의 현금영수증은 학원에서 직접 발행해 드립니다.');
 /* 송금 화면: 토스는 은행 이름을 '국민'처럼 줄여 적어야 알아듣습니다. 토스 앱은 휴대폰에만 있어 PC에서는 단추를 숨깁니다. */
 const ACC=(()=>{const m=BANK.match(/^\s*(\S+)\s+([\d-]+)\s*(.*)$/);return m?{bank:m[1],no:m[2],who:m[3]}:null})();
 const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
