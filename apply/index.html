@@ -140,7 +140,7 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='77f2650a51'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='91dc56e567'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
@@ -278,7 +278,7 @@ function toggle(S,id,i){const c=byId(id),v=S.sel[id]||[];if(v.includes(i)){S.sel
 </script>
 <script>
 /* 홈페이지에서는 구글 시트에 연결된 주소(API)에서 수업, 금액, 신청 인원을 받아 옵니다. 로그인 정보를 보내지 않으므로 구글 계정과 상관없이 열립니다. */
-const API='https://script.google.com/macros/s/AKfycbzB3e1eHjnqsVvak5ua7ik8y0FuxyXzCBHUC-0o9D0BOuCX1C4Mpo33vcO_H87HjSLqeg/exec';
+const API='https://script.google.com/macros/s/AKfycbwVWsey2zH73U61V-M7RrD5vuKItP3aMsYVMrXIRYEwEAvUzVdDTxOoQnENPK9ZcJZlTw/exec';
 /* 오류 안내: 휴대폰에서는 누르면 문자나 전화로 이어집니다 */
 const HELP='<p class="help">시스템상 오류가 있으면 <a href="sms:01086897851">문자</a> 남겨주세요. 급한 사항은 <a href="tel:01086897851">전화</a>주세요. (<a href="tel:01086897851">010-8689-7851</a>)</p>';
 async function api(q,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),body?90000:30000);
