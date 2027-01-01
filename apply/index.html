@@ -139,13 +139,13 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='7abab7c4de'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='0a2cfb4d16'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
    price: 나이 → 주당 횟수 → [교육비, 재료비]
    s: [요일, 시작, 나이들, 여는 달, 끝나는 달, 협의 중이면 1, 정원]. 요일·시간이 같은 줄은 한 반으로 함께 셉니다. */
-const DATA_VER='2027-01-01-3';
+const DATA_VER='2027-01-01-4';
 const RULE={max:20,cnt2:3,cnt3:10,five:20,org:8,term3:5,term6:10,sib:5,ref:5,
   months:[1],           /* 신청받는 시작 월. 이 달에 여는 수업만 보입니다 */
   discountMaterials:true, /* 재료비에도 할인을 적용할지 */
@@ -185,7 +185,7 @@ let CLASSES=[
 {id:'pe',c:'gym',n:'영어 체육',d:'재키 선생님과 영어로 하는 체육',price:rep([5,6,7,8],{1:[E1,0]}),s:[['목','5:30',[5,6],1,2,0,8],['목','6:30',[7,8],1,2,0,10]]},
 {id:'tkd',c:'gym',n:'영어 태권도',d:'벤 선생님과 영어로 하는 태권도',price:rep([5,6,7,8,9],{1:[E1,0]}),s:[['수','4:30',[5,6,7],1,2,0,8],['수','3:30',[8],1,2,0,10],['수','3:30',[9],2,2,0,10]]},
 {id:'soc',c:'gym',n:'영어 축구',d:'마이크 선생님과 영어로 하는 축구',price:rep([5,6,7,8],{1:[E1,0]}),s:[['목','3:30',[7,8],1,99,0,10],['목','4:30',[5,6],1,99,0,8]]},
-{id:'rhy',c:'gym',n:'영어 리듬트레이닝',d:'쏘니 선생님과 하는 리듬 운동',price:rep([5,6,7,8,9],{1:[E1,0]}),s:[['화','3:30',[7,8],1,99,0,10],['화','4:30',[5,6],1,99,0,8],['화','5:30',[8,9],1,99,0,12]]},
+{id:'rhy',c:'gym',n:'영어 리듬트레이닝',d:'쏘니 선생님과 하는 리듬 운동',price:rep([6,7,8,9,10],{1:[E1,0]}),s:[['화','3:30',[9,10],1,99,0,12],['화','4:30',[8,9],1,99,0,12],['화','5:30',[6,7],1,99,0,10]]},
 /* jan: 1월 금액이 한 달 금액의 몇 %인지, janText: 1월 수업일, note: 학부모님께 보여 줄 안내 */
 {id:'cook',c:'exp',n:'아이쿡요리(영어)',d:'영어로 배우는 주제 요리',jan:50,until:'2027-01-07',janText:'1월은 22일, 29일 두 번',note:'요리 재료는 수업 2주 전에 신청하는 것이 업체의 규칙으로 되어 있어, 1월은 1월 22일과 1월 29일 두 번만 수업이 진행되고 그에 따라 가격은 절반으로 책정되었습니다.',price:{...rep([6,7],{1:[E1,80000]}),...rep([8,9,10],{1:[E1,68000]})},s:[['금','4:30',[6,7],1,99,0,8],['금','2:30',[8,9],1,99,0,10],['금','3:30',[9,10],1,99,0,10]]},
 /* 2월 이후에 여는 수업: 신청받는 시작 월에 2나 3을 넣으면 나타납니다 */
