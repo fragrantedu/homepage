@@ -84,7 +84,7 @@ body{padding-bottom:84px}}
 .wait .demo,.wait header,.wait header~.band{display:none}
 </style></head><body>
 <div class="waitbox" id="wait" hidden></div>
-<div class="demo" id="demo"><div class="in"><span id="demot">시안입니다. 7세 아이가 과목을 고른 상태를 예시로 넣었고, 신청해도 저장되지 않습니다. 남은 자리와 마감 표시, 입금 계좌도 예시이고, 금액은 확정 전입니다.</span><button id="clear">비우고 처음부터 해보기</button></div></div>
+<div class="demo" id="demo"><div class="in"><span id="demot">시안입니다. 7세 아이가 과목을 고른 상태를 예시로 넣었고, 신청해도 저장되지 않습니다. 입금 계좌도 예시이고, 금액은 확정 전입니다.</span><button id="clear">비우고 처음부터 해보기</button></div></div>
 <header class="band"><div class="in"><h1>향기로운어학원 수강신청</h1><p>과목을 고르면 할인과 차량비가 반영된 월 납부금액이 바로 계산됩니다.</p>
 <div class="pick"><fieldset><legend>아이 학년 (2027년 1월 기준)</legend><div class="seg" id="ages"></div></fieldset>
 <fieldset><legend>수업 시작</legend><div class="seg" id="starts"></div></fieldset></div></div></header>
@@ -272,7 +272,7 @@ function toggle(S,id,i){const c=byId(id),v=S.sel[id]||[];if(v.includes(i)){S.sel
 const API='https://script.google.com/macros/s/AKfycbzB3e1eHjnqsVvak5ua7ik8y0FuxyXzCBHUC-0o9D0BOuCX1C4Mpo33vcO_H87HjSLqeg/exec';
 async function api(q,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),body?90000:30000);
   try{const r=await fetch(API+'?api='+q+'&t='+Date.now(),{credentials:'omit',signal:c.signal,...(body?{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)}:{})});if(!r.ok)throw new Error(r.status);return await r.json()}finally{clearTimeout(t)}}
-function main(BOOT,preview){if(BOOT)useConfig(BOOT);const live=!!BOOT;let SEATS=BOOT?.seats||(live?{}:{'rhy|화|3:30':[10,10],'job|수|3:30':[8,10],'coach|목|6:30':[12,15]}); /* 시안에는 예시 인원 */
+function main(BOOT,preview){if(BOOT)useConfig(BOOT);const live=!!BOOT;let SEATS=BOOT?.seats||{};
 const $=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const FIELDS=['cls','sibn','sibb','ref1','ref2','kid','dob','par','tel','tel2','pay','rcp','health','etc','voice'];
 const blank=()=>({v:DATA_VER,age:7,start:RULE.months[0],sel:{},org:'',work:'',come:'',sib:'no',ref:'no',term:'1',care:{},careUse:'',walk:{},rideOk:'',sex:''});
@@ -387,7 +387,7 @@ function submit(){const r=calc(S),miss=[];if(!r.ns)miss.push('과목');r.part.fo
   $('gow').textContent=miss.length?'확인이 필요합니다: '+miss.join(', '):'';if(miss.length)return;
   $('dlg').innerHTML=`<h2>신청 내용 확인</h2><dl><dt>아이</dt><dd>${esc(S.kid)} (${AGE[S.age][0]}, ${esc(S.sex)})</dd><dt>다니는 기관</dt><dd>${{kg:'향기로운유치원',dc:'향기로운어린이집',el:'초등학교',etc:'기타 기관'}[S.org]} ${esc(S.cls)}</dd>${S.work?`<dt>맞벌이</dt><dd>${S.work==='yes'?'예':'아니요'}</dd>`:''}<dt>과목</dt><dd>${r.items.map(x=>`${x.c.n} ${x.ss.map(when).join(', ')}${janNote(x.c,S)}`).join('<br>')}</dd>${careOpen(S)?`<dt>돌봄·코칭</dt><dd>${r.used?r.P.filter(x=>x.care).map(x=>`${x.d} ${CARE[x.care].n} ${x.careT}`).join(', '):'이용하지 않음'}</dd>`:''}<dt>등원</dt><dd>${comeText(S)}</dd><dt>요일별 하원</dt><dd>${r.P.map(x=>`${x.d} ${x.home} ${x.ride==='bus'?'학원 차량':'직접 하원'}${x.care?` (${CARE[x.care].n} 후)`:''}`).join('<br>')}</dd><dt>할인</dt><dd>${r.r1?r.r1+'%':'없음'}${r.r2!==r.r1?`, ${S.start+1}월부터 ${r.r2}%`:''}</dd><dt>${S.start}월 납부</dt><dd><b>${won(r.first)}</b>${r.tbd.length?' (금액 미정 과목 제외)':''}</dd><dt>${S.start+1}월부터</dt><dd>${won(r.next)}</dd><dt>결제 방식</dt><dd>${esc(S.pay)}</dd>${S.pay==='계좌 입금'?`<dt>현금영수증</dt><dd>${esc(S.rcp||S.tel)}</dd>`:''}${S.voice?`<dt>의견</dt><dd>${esc(S.voice)}</dd>`:''}</dl><div class="payinfo" style="margin-bottom:14px">${payHtml(S.pay)}</div>${r.used?`<p><b>돌봄·코칭은 신청 후 한 달 안에는 바꿀 수 없습니다.</b>${r.over?` 무료 시간을 넘은 주 ${r.overH}시간은 월 ${won(r.over)}입니다.`:''}</p>`:''}${live?`<p class="warn" id="sendw" role="alert"></p><button class="go" id="send"${BOOT.mode==='마감'?' disabled':''}>${BOOT.mode==='마감'?'신청 마감':'이대로 신청하기'}</button><button id="close" style="width:100%;min-height:44px">고치기</button>`:(S.pay==='계좌 입금'?`<h2>신청 뒤에 나오는 송금 화면</h2><div class="payinfo" style="margin-bottom:14px">${sendHtml(r.first,S.start)}</div>`:'')+'<p>미리보기라 여기까지만 보입니다. 이 신청은 저장되지 않았습니다.</p><button class="go" id="close">닫기</button>'}`;$('dlg').showModal()}
 narrow.addEventListener('change',draw);if(live){setInterval(seatsNow,60000);document.addEventListener('visibilitychange',seatsNow)}
-if(preview){S=blank();$('demot').textContent='새 시간표 미리보기입니다. 끝까지 신청해 보실 수 있지만 저장되지 않습니다. 남은 자리와 입금 계좌는 예시입니다.'}
+if(preview){S=blank();$('demot').textContent='새 시간표 미리보기입니다. 끝까지 신청해 보실 수 있지만 저장되지 않습니다. 아직 접수된 신청이 없어 모든 수업이 열려 있습니다. 입금 계좌는 예시입니다.'}
 if(live){S=blank();$('demo').hidden=BOOT.mode==='접수';$('demot').textContent=BOOT.mode==='마감'?'지금은 신청을 받지 않습니다.':'시험 중입니다. 여기서 낸 신청은 시트에 "시험"으로 저장됩니다.'}
 const start=d=>{if(d?.S?.v===DATA_VER)S={...blank(),...d.S};init()};window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data)}
 if(!API)main(null);
