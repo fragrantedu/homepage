@@ -61,9 +61,7 @@ section{margin-bottom:44px}h2{font-size:28px;margin-bottom:6px}section>p{margin:
 .f input,.f select,.f textarea{width:100%;min-height:46px;border:1.5px solid #a9a294;border-radius:10px;padding:8px 12px;background:#fff;font-size:16px}
 .f small{color:var(--sub);font-size:13px}.warn{color:#a8341d;font-size:14px;margin:8px 0 0}.warn:empty{display:none}.payinfo{margin:0;padding:14px 16px;border-radius:12px;background:#f0ebde;font-size:15px}.payinfo p{margin:0 0 6px}.payinfo p:last-child{margin:0}.payinfo b{font-size:18px;word-break:keep-all}.payinfo[hidden]{display:none}.rnote{margin-top:10px;padding:10px 12px;border:1.5px solid #a8341d;border-radius:10px;background:#fff}.rnote strong{display:block;color:#a8341d}.payinfo dl{margin:0 0 10px}#accno{white-space:nowrap}.sendbtns{display:flex;gap:8px;margin:0 0 8px}.sendbtns>*{flex:1;min-height:48px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:#35503f;color:#fff;font:inherit;font-weight:700;text-decoration:none;border:0;cursor:pointer}#copied:empty{display:none}.note{font-size:14px;color:#a8341d;margin:8px 0 0}
 .meter{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0;list-style:none}.meter li{flex:1 1 130px;background:#efe7d6;border-radius:12px;padding:10px 14px;font-size:14px}.meter b{display:block;font:400 22px/1.2 Jua,sans-serif}.meter .on{background:var(--deep);color:#fff}
-.plan{display:grid;gap:10px}.pd{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px;display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.7fr) minmax(0,.9fr);gap:8px 16px;align-items:start}
-.pd h3{font-size:28px;color:var(--deep)}.pd p{margin:0;font-size:15px}.pd .k{font-size:13px;color:var(--sub)}.pd .ride{font:400 20px/1.3 Jua,sans-serif}.pd .chips{margin-top:4px}.pd .seg{margin-top:4px}.pd.walk .ride{color:#a8341d}.pd .nr{grid-column:2/-1;margin:0;font-size:14px}.pd .end{font-weight:700;color:var(--deep)}.opts{display:grid;gap:6px}.pd .seg span{text-align:left}.seg input:disabled{cursor:not-allowed}.seg input:disabled+span{opacity:.5;background:#f3efe6}.pd .warn{margin-top:6px;font-size:13px}
-@media(max-width:700px){.pd{grid-template-columns:40px minmax(0,1fr)}.pd>div{grid-column:2}}
+.plan{display:grid;gap:10px}.cn{margin:0 0 12px;padding:10px 14px;border-radius:12px;background:#f0ebde;font-size:15px}.cn.on{border:1.5px dashed #b8a988}.rh{font-weight:700;color:var(--deep)!important}.tt .rc,.tt .rh{background:#eef3ec;border-top:2px solid var(--deep)}.rd b{display:block;font:400 24px/1.2 Jua,sans-serif;color:var(--deep);text-align:center}.rd.walk b{color:#a8341d}.rd .seg{display:grid;gap:4px;margin-top:4px}.rd .seg span{padding:10px 4px;font-size:14px}.rl{display:flex!important;align-items:center;gap:12px!important;margin-top:6px;padding:8px 12px;border-radius:12px;background:#eef3ec}.rl>span{font-weight:700}.rl .rd{display:flex!important;flex:1;align-items:center;justify-content:space-between;gap:10px}.rl .rd .seg{display:flex!important;margin:0;gap:4px!important}.rl .rd .seg span{padding-inline:10px}.sumr{list-style:none;margin:0 0 6px;padding:14px 16px;display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:16px}.sumr b{display:inline-block;width:28px;color:var(--deep)}.sumr small{margin-left:8px;color:var(--sub)}.sumr .walk{color:#a8341d}
 .ok{display:flex;gap:10px;align-items:start;min-height:44px;padding:8px 0}.ok input{width:22px;height:22px;flex:none;margin:1px 0;accent-color:var(--coral)}
 .bill{position:sticky;top:16px;background:var(--card);border:2px solid var(--deep);border-radius:18px;overflow:hidden;max-height:calc(100vh - 32px);display:flex;flex-direction:column}
 .bill .top{background:var(--deep);color:#fff;padding:14px 18px;width:100%;text-align:left;cursor:default}
@@ -94,13 +92,12 @@ body{padding-bottom:104px}}
 <div class="band"><div class="in main"><main>
 <section id="home"><h2>우리 아이 기본 정보</h2><div class="box"><h3>지금 다니는 기관</h3><div class="seg" id="org"></div><div class="f" id="orgf" hidden><label><span class="lab" id="clsl">이용 반 이름</span><input id="cls" autocomplete="off"></label></div></div>
 <div class="box"><h3>맞벌이 가정인가요? (선택)</h3><div class="seg" id="work"></div><p>참고용으로만 여쭙습니다. 답과 상관없이 모든 수업과 돌봄·코칭을 똑같이 신청하실 수 있습니다.</p></div></section>
-<section id="time"><h2 id="tth"></h2><p>듣고 싶은 시간을 누르면 담기고, 다시 누르면 빠집니다. 한 수업은 50분입니다. 남은 자리가 3명 이하이면 수업 칸에 표시되고, 정원이 차면 마감되어 신청할 수 없습니다.</p><ul class="key" id="key"></ul><div id="tt"></div></section>
+<section id="time"><h2 id="tth"></h2><p>듣고 싶은 시간을 누르면 담기고, 다시 누르면 빠집니다. 한 수업은 50분입니다. 남은 자리가 3명 이하이면 수업 칸에 표시되고, 정원이 차면 마감되어 신청할 수 없습니다. 하원 칸에서 요일마다 차량을 타는 시각을 확인하고, 데려가시는 날은 보호자 하원으로 바꿔 주세요.</p><ul class="key" id="key"></ul><div id="careN" role="status"></div><div id="tt"></div><div class="rnote"><strong>한 번 선택하면 한 달 동안 바꿀 수 없습니다</strong>요일별 하원 방법과 돌봄·코칭 시간 모두 해당합니다. 신청하시기 전까지는 고칠 수 있습니다.</div>
+<div class="rnote" id="norefund"><strong>돌봄/코칭은 초기 신청후 이용하지 않더라도 환불해드리지 못하니, 신중히 결정해주세요.</strong>(돌봄/코칭에 필요한 교사도 미리 배치되어야 하므로, 양해 부탁드립니다.)</div></section>
 <section id="all"><h2>전체 프로그램</h2><p>금액은 월 교육비이고, 재료비가 있는 과목은 재료비를 합한 금액입니다. 다른 학년만 듣는 과목도 함께 보여 드립니다.</p>
 <div class="five"><h3>주5회 과정<b>준비 중</b></h3><p>어학원 영어, 수학(플레이팩토·대치동 셈수학·메타수학), 언어(IB-PYP 영어·IB 독서·발표력)를 월~금으로 묶은 과정입니다. 시간표가 정해지면 여기에서 신청하실 수 있습니다.</p></div>
 <div class="list" id="list"></div></section>
-<section id="day"><h2>요일별 하원과 차량</h2><p>수업이 있는 날마다 수업이 끝나면 바로 차량을 탈지, 돌봄·코칭을 하고 탈지, 보호자가 데려가실지 골라 주세요. 차량은 고르신 대로 배치합니다.</p>
-<div class="rnote" style="margin:0 0 14px"><strong>한 번 선택하면 한 달 동안 바꿀 수 없습니다</strong>요일별 하원 방법과 돌봄·코칭 시간 모두 해당합니다. 신청하시기 전까지는 고칠 수 있습니다.</div>
-<div class="rnote" id="norefund" style="margin:0 0 14px"><strong>돌봄/코칭은 초기 신청후 이용하지 않더라도 환불해드리지 못하니, 신중히 결정해주세요.</strong>(돌봄/코칭에 필요한 교사도 미리 배치되어야 하므로, 양해 부탁드립니다.)</div>
+<section id="day"><h2>차량과 주소</h2><p>위 시간표에서 고르신 요일별 하원입니다. 차량은 이 시각대로 배치합니다. 바꾸시려면 시간표의 하원 칸에서 눌러 주세요.</p>
 <div class="plan" id="plan"></div><h3 style="margin-top:22px">돌봄·코칭 무료 시간</h3><ul class="meter" id="meter"></ul><p id="carep"></p>
 <div class="box"><h3>등원 방법</h3><div class="seg" id="come"></div><p id="comew"></p></div>
 <div class="box"><h3>주소</h3><div class="f"><label><span class="lab">집 주소 (필수)</span><input id="addr" autocomplete="street-address" maxlength="80" placeholder="예: 하남시 미사강변대로 00"></label><label><span class="lab">동·호수</span><input id="addr2" autocomplete="off" maxlength="40" placeholder="예: 101동 101호"></label></div>
@@ -263,7 +260,7 @@ function careWhy(S,d){const P=plan(S),x=P.find(p=>p.d===d);
 
 /* 과목이 바뀐 뒤 돌봄·코칭과 하원 선택 정리 */
 function tidy(S,was=[]){const out=[],P=plan(S),few=!careOpen(S);
-  for(const d of DAYS){const x=P.find(p=>p.d===d);if(S.care[d]&&(!x||few||!x.careAt)){delete S.care[d];delete S.hrs[d];out.push(d)}if(!x){delete S.walk[d];delete S.pick[d];delete S.hrs[d]}}
+  for(const d of DAYS){const x=P.find(p=>p.d===d);if(S.care[d]&&(!x||few||!x.careAt)){delete S.care[d];delete S.hrs[d];out.push(d)}if(!x){delete S.walk[d];delete S.hrs[d]}}
   return out.length?`과목이 바뀌어 ${out.join('·')}요일 돌봄·코칭을 뺐습니다.`:P.filter(x=>x.care&&was.some(w=>w.d===x.d&&w.care&&w.careT!==x.careT)).map(x=>`${x.d}요일 ${CARE[x.care].n} 시간이 ${x.careT}으로 바뀌었습니다.`).join(' ')}
 const rideKey=S=>come(S)+plan(S).map(x=>x.d+x.home+x.ride).join();
 /* 겹치는 수업 찾기 */
@@ -285,10 +282,10 @@ async function api(q,body){const c=new AbortController(),t=setTimeout(()=>c.abor
 function main(BOOT,preview){if(BOOT)useConfig(BOOT);const live=!!BOOT;let SEATS=BOOT?.seats||{};
 const $=id=>document.getElementById(id),won=n=>n.toLocaleString('ko-KR')+'원',esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const FIELDS=['cls','sibn','sibb','ref1','ref2','addr','addr2','drop','kid','dob','par','tel','tel2','rcp','health','etc','voice'];
-const blank=()=>({v:DATA_VER,age:7,start:RULE.months[0],sel:{},org:'',work:'',come:'',sib:'no',ref:'no',term:'1',care:{},hrs:{},walk:{},pick:{},same:'',rideOk:'',sex:'',pay:''});
-let S={...blank(),sel:{sem:[0,2],facto:[1],han:[0,1]},org:'kg',work:'yes',cls:'예시반',term:'6',care:{'목':'coach'},hrs:{'목':1},walk:{'화':1},pick:{'월':1,'화':1,'목':1,'금':1,'수':1}},openBill=false,timer;
+const blank=()=>({v:DATA_VER,age:7,start:RULE.months[0],sel:{},org:'',work:'',come:'',sib:'no',ref:'no',term:'1',care:{},hrs:{},walk:{},same:'',rideOk:'',sex:'',pay:''});
+let S={...blank(),sel:{sem:[0,2],facto:[1],han:[0,1]},org:'kg',work:'yes',cls:'예시반',term:'6',care:{'목':'coach'},hrs:{'목':1},walk:{'화':1}},openBill=false,timer;
 const seg=(id,opts,key,num)=>{$(id).innerHTML=opts.map(([v,t,s])=>`<label><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${String(S[key])===String(v)?' checked':''}><span class="${s?'':'one'}">${t}${s?`<small>${s}</small>`:''}</span></label>`).join('');
-  $(id).onchange=e=>{S[key]=num?+e.target.value:e.target.value;if(num){const had=Object.values(S.sel).some(v=>v.length);S.sel={};S.care={};S.hrs={};S.walk={};S.pick={};if(had)say('학년이나 시작 월이 바뀌어 고른 과목을 비웠습니다.')}draw()}};
+  $(id).onchange=e=>{S[key]=num?+e.target.value:e.target.value;if(num){const had=Object.values(S.sel).some(v=>v.length);S.sel={};S.care={};S.hrs={};S.walk={};if(had)say('학년이나 시작 월이 바뀌어 고른 과목을 비웠습니다.')}draw()}};
 const say=t=>{clearTimeout(timer);$('msg').textContent=t;if(t)timer=setTimeout(()=>$('msg').textContent='',4200)};
 const seat=(id,d,t)=>SEATS[[id,d,t].join('|')],isFull=(id,d,t)=>{const q=seat(id,d,t);return!!q&&q[0]>=q[1]};
 const CLOSED='현재 마감되었습니다.',FEW=(live&&BOOT.few)||3;
@@ -316,10 +313,20 @@ const btn=(c,x,chip)=>{const on=(S.sel[c.id]||[]).includes(x.i),fl=!on&&isFull(c
   return`<button class="s ${c.c}${no?' no':''}${fl?' shut':''}" data-c="${c.id}" data-i="${x.i}" aria-pressed="${on}">${chip?`${x.d} ${x.t}`:c.n}${chip?'':`<small>${narrow.matches?x.t+' · ':''}${tag(c)}</small>`}${seatNote(c.id,x.d,x.t)}${x.tmp&&!fl?'<small>(협의)</small>':''}</button>`};
 const tag=c=>{const f=freqs(c,S),p=priceOf(c,S,f[0]);return p&&cut(c,S)<1?`1월 ${janOf(p,cut(c,S)).reduce((a,b)=>a+b).toLocaleString('ko-KR')}`:p?`${f[0]>1?`주${f[0]}회 `:''}${(p[0]+p[1]).toLocaleString('ko-KR')}`:'금액 안내 예정'};
 const narrow=matchMedia('(max-width:700px)');
-function table(){const all=CLASSES.flatMap(c=>sessions(c,S).map(x=>({c,...x}))).sort((a,b)=>mins(a.t)-mins(b.t));
+/* 시간표 칸의 돌봄·코칭: 마지막 수업 다음 칸에 나타나고, 하나를 담으면 그다음 1시간이 이어서 나타납니다. 요일별 하원과 같은 값(S.care, S.hrs)을 씁니다. */
+const careCells=r=>r.P.filter(x=>!careWhy(S,x.d)).flatMap(x=>CARE.times.slice(CARE.times.indexOf(x.careAt)).slice(0,Math.min(x.maxH,x.hrs+1)).flatMap((t,j)=>CARE.kinds(S.age).filter(k=>!j||k===x.care).map(k=>({d:x.d,t,j,k,x,care:1}))));
+const careBtn=(r,q)=>{const on=q.x.care===q.k&&q.x.hrs>q.j,ok=on||kindsFor(q.x,q.j+1).includes(q.k),a=moreFee(r,q.x,q.j+1);return`<button class="s care${ok?'':' shut'}" data-care="${q.d}" data-k="${q.k}" data-j="${q.j}" aria-pressed="${on}">${CARE[q.k].n}${q.j?' 1시간 더':''}<small>${q.t}~${hm(mins(q.t)+60)}${on||!CARE.extra?'':a?` · 월 ${won(a)} 추가`:' · 무료'}</small>${ok?seatNote(q.k,q.d,q.t):'<small class="shut">현재 마감되었습니다</small>'}</button>`};
+function careClick(d,k,j){const x=plan(S).find(p=>p.d===d);if(!x)return;const off=x.care===k&&x.hrs>j,sw=!j&&x.care&&x.care!==k&&kindsFor(x,x.hrs).includes(k),h=off?j:sw?x.hrs:j+1;
+  if(!off&&!kindsFor(x,h).includes(k))return say(careWhy(S,d)||CLOSED);if(h){S.care[d]=k;S.hrs[d]=h}else{delete S.care[d];delete S.hrs[d]}
+  const y=plan(S).find(p=>p.d===d);say(`${h?`${d}요일 ${CARE[k].n} ${y.careT}을 담았습니다.`:`${d}요일 ${CARE[k].n}을 뺐습니다.`} 하원은 ${y.home}${y.ride==='bus'?' 학원 차량':', 보호자가 데려가십니다'}입니다.`.replace('데려가십니다입니다','데려가십니다'));draw()}
+/* 시간표 맨 아래 줄: 요일별 차량 시각과 하원 방법 */
+const rideCell=x=>x?`<div class="rd ${x.ride}"><b>${x.home}</b><div class="seg">${[['bus','학원 차량'],['walk','보호자 하원']].map(([v,t])=>`<label><input type="radio" name="go-${x.d}" id="go-${x.d}-${v}" data-go-day="${x.d}" value="${v}" aria-label="${x.d}요일 ${x.home} ${t}"${x.ride===v?' checked':''}><span>${t}</span></label>`).join('')}</div></div>`:'';
+function table(){const r=calc(S),all=[...CLASSES.flatMap(c=>sessions(c,S).map(x=>({c,...x}))),...careCells(r)].sort((a,b)=>mins(a.t)-mins(b.t));
+  const pd=d=>r.P.find(x=>x.d===d),early=r.P.filter(x=>!x.careAt&&!x.late).map(x=>x.d),nm=CARE.kinds(S.age).map(k=>CARE[k].n).join('·'),can=careOpen(S),none=can&&!all.some(x=>x.care);
+  $('careN').innerHTML=careLater(S)?'':`<p class="cn${can&&!none?' on':''}"><b>${nm}</b> ${none?`고르신 수업이 끝난 뒤에는 이용하실 수 있는 시간이 없습니다.`:can?`그날 마지막 수업 바로 다음 칸을 누르면 담깁니다. 하루 ${CARE.most}시간까지, 주 ${r.free}시간은 무료입니다.${early.length?` ${early.join('·')}요일은 수업이 4:30보다 일찍 끝나 신청하실 수 없습니다.`:''}`:`주 ${CARE.min}일 이상 등원하시면 이 시간표에서 바로 고르실 수 있습니다. ${r.nd?`지금은 주 ${r.nd}일이니 다른 요일을 ${CARE.min-r.nd}일 더 골라 주세요.`:''}`}</p>`;
   $('tth').textContent=`${AGE[S.age][0]} 시간표 · ${S.start}월`;
-  if(narrow.matches)$('tt').innerHTML=DAYS.map(d=>{const l=all.filter(x=>x.d===d);return`<div class="day"><h3>${d}요일</h3><div>${l.map(x=>btn(x.c,x)).join('')||'<span class="off">수업이 없습니다</span>'}</div></div>`}).join('');
-  else{const ts=[...new Set(all.map(x=>x.t))];$('tt').innerHTML=`<div class="tt"><div class="h"></div>${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${ts.map(t=>`<div class="t">${t}</div>`+DAYS.map(d=>`<div class="c">${all.filter(x=>x.t===t&&x.d===d).map(x=>btn(x.c,x)).join('')}</div>`).join('')).join('')}</div>`}}
+  if(narrow.matches)$('tt').innerHTML=DAYS.map(d=>{const l=all.filter(x=>x.d===d);return`<div class="day"><h3>${d}요일</h3><div>${l.map(x=>x.care?careBtn(r,x):btn(x.c,x)).join('')||'<span class="off">수업이 없습니다</span>'}</div>${pd(d)?`<div class="rl"><span>하원</span>${rideCell(pd(d))}</div>`:''}</div>`}).join('');
+  else{const ts=[...new Set(all.map(x=>x.t))];$('tt').innerHTML=`<div class="tt"><div class="h"></div>${DAYS.map(d=>`<div class="h">${d}</div>`).join('')}${ts.map(t=>`<div class="t">${t}</div>`+DAYS.map(d=>`<div class="c">${all.filter(x=>x.t===t&&x.d===d).map(x=>x.care?careBtn(r,x):btn(x.c,x)).join('')}</div>`).join('')).join('')}<div class="t rh">하원<br>차량</div>${DAYS.map(d=>`<div class="c rc">${rideCell(pd(d))}</div>`).join('')}</div>`}}
 /* 그날 h시간을 신청할 수 있는 돌봄·코칭 (마감된 시간이 끼면 제외) */
 const kindsFor=(x,h)=>careWhy(S,x.d)||h>x.maxH?[]:CARE.kinds(S.age).filter(k=>CARE.times.slice(CARE.times.indexOf(x.careAt)).slice(0,h).every(t=>x.care===k&&x.slots.includes(t)||!isFull(k,x.d,t)));
 /* h시간으로 바꾸면 한 달 초과 요금이 얼마나 달라지는지 */
@@ -330,20 +337,12 @@ function planView(){const r=calc(S),T=CARE.free;
   const later=careLater(S),names=CARE.kinds(S.age).map(k=>CARE[k].n).join('·');
   $('meter').hidden=$('carep').hidden=later;$('meter').innerHTML=Object.entries(T).map(([n,h])=>`<li class="${r.nd===+n?'on':''}">주${n}회 등원<b>무료 ${h}시간</b>${r.nd===+n?`${r.used}시간 신청함`:'일주일 기준'}</li>`).join('');
   $('carep').textContent=`주 ${CARE.min}회 이상 등원하는 아이는 그날 마지막 수업이 끝난 바로 다음부터 ${CARE.kinds(S.age).map(k=>`${CARE[k].n}(${CARE[k].d}, 시간대별 정원 ${CARE[k].cap}명)`).join(' 또는 ')}을 하루 ${CARE.most}시간까지, 늦어도 7:30까지 신청할 수 있습니다. 4:30·5:30 수업이 더 열릴 때까지 임시로 운영하는 기준입니다.${CARE.extra?` 무료 시간을 넘으면 1시간에 ${won(CARE.extra)}이고, 매주 1시간이면 월 ${won(CARE.extra*CARE.weeks)}입니다(${CARE.weeks}주 기준).`:''} 토요일 이벤트 수업은 돌봄·코칭과 상관없이 주 ${CARE.sat}회 이상 수강하면 참여할 수 있습니다.`;
-  $('plan').innerHTML=r.P.map(x=>{const why=careLater(S)?'':careWhy(S,x.d),on=S.pick[x.d]?(S.walk[x.d]?'walk':'b'+x.hrs):'',hs=[0,1,2].filter(h=>h<=x.maxH),T=h=>hm(mins(x.out)+60*h),lab=h=>h?`${names} ${h}시간`:'수업 뒤 바로',
-    opt=(nm,v,chk,dis,t,sm)=>`<label><input type="radio" name="${nm}-${x.d}" id="${nm}-${x.d}-${v}" data-${nm}="${x.d}" value="${v}"${chk?' checked':''}${dis?' disabled':''}><span>${t}<small>${sm}</small></span></label>`,
-    note=h=>{const a=moreFee(r,x,h);return!h?lab(0):!kindsFor(x,h).length?(why?lab(h):'현재 마감되었습니다'):`${lab(h)}${a?`, 월 ${won(a)} 추가`:CARE.extra?', 무료':''}`},dis=h=>h&&!kindsFor(x,h).length,ks=x.hrs?CARE.kinds(S.age):[];
-    return`<div class="pd ${S.pick[x.d]?x.ride:''}" id="pd-${x.d}"><h3>${x.d}</h3><div><p class="k">수업</p>${x.ss.map(y=>`<p>${y.t} ${y.c.n}</p>`).join('')}<p class="end">${hm(x.end)} 수업 종료</p></div>
-<div><p class="k">수업이 끝나면 (필수)</p><div class="seg opts">${hs.map(h=>opt('go','b'+h,on==='b'+h,dis(h),`${T(h)} 학원 차량`,note(h))).join('')}${opt('go','walk',on==='walk',0,'보호자가 데려감','학원 차량을 타지 않음')}</div>${on==='walk'&&x.maxH?`<p class="k" style="margin-top:8px">데려가시는 시각</p><div class="seg">${hs.map(h=>opt('at',h,x.hrs===h,dis(h),T(h),note(h))).join('')}</div>`:''}${ks.length>1?`<p class="k" style="margin-top:8px">${x.careT}에 있을 곳</p><div class="seg">${ks.map(k=>opt('kind',k,x.care===k,x.care!==k&&!kindsFor(x,x.hrs).includes(k),CARE[k].n,CARE[k].d)).join('')}</div>`:''}${why?`<p class="k" style="margin-top:6px">돌봄·코칭: ${why}</p>`:''}</div>
-<div><p class="k">하원</p><p class="ride">${S.pick[x.d]?`${x.home} ${x.ride==='bus'?'학원 차량':'보호자 하원'}`:'골라 주세요'}</p>${x.hrs?`<p>${CARE[x.care].n} ${x.careT}</p>`:''}</div>${x.hrs?`<div class="rnote nr">${NOREF()}</div>`:''}</div>`}).join('')||'<p class="off">시간표에서 과목을 고르면 요일별 일정이 나옵니다.</p>';
+  $('plan').innerHTML=r.P.length?`<ul class="sumr">${r.P.map(x=>`<li class="${x.ride}"><b>${x.d}</b> ${x.home} ${x.ride==='bus'?'학원 차량':'보호자 하원'}${x.hrs?`<small>${CARE[x.care].n} ${x.careT}</small>`:''}</li>`).join('')}</ul>`:'<p class="off">시간표에서 과목을 고르면 요일별 하원 시각이 나옵니다.</p>';
   $('addrf').hidden=!needAddr(r);
   $('rok').hidden=!r.P.length;$('c4').checked=!!S.rideOk&&S.rideOk===rideKey(S)}
 let SENDT='';
 const NOREF=()=>$('norefund').innerHTML;
 const needAddr=r=>!!(r.ride.length||come(S)==='home'),dropOf=()=>S.same==='yes'?[S.addr,S.addr2].filter(Boolean).join(' '):S.drop||'';
-/* 요일별 하원을 고릅니다. h: 돌봄·코칭 시간 (0이면 바로 하원) */
-function setDay(d,h,walk){const x=plan(S).find(p=>p.d===d);if(!x)return;S.pick[d]=1;if(walk)S.walk[d]=1;else delete S.walk[d];
-  if(!h){delete S.care[d];delete S.hrs[d];return}const ks=kindsFor(x,h);if(!ks.length)return say(careWhy(S,d)||CLOSED);if(!ks.includes(S.care[d]))S.care[d]=ks[0];S.hrs[d]=h}
 function ageText(c){if(c.ages)return c.ages;const a=[...new Set(c.s.filter(s=>RULE.months.some(m=>open_(s,m))).flatMap(s=>s[2]))].sort((x,y)=>x-y);return a.length>1?`${AGE[a[0]][0]}~${AGE[a[a.length-1]][0]}`:AGE[a[0]][0]}
 const fee=q=>won(q[0]+q[1])+(q[1]?` <small>재료비 ${won(q[1])} 포함</small>`:'');
 function list(){$('list').innerHTML=CLASSES.filter(shown).map(c=>{const ss=sessions(c,S),p=c.price[S.age],f=freqs(c,S);let b;
@@ -369,8 +368,8 @@ function checks(){const show=(id,on)=>$(id).hidden=!on,w=(id,t)=>$(id).textConte
   w('termw',S.term==='1'?'':(S.term==='6'?`6개월 이상 할인 10%는 첫 달에는 적용되지 않고 ${S.start+1}월부터 적용됩니다. `:'')+'중도 환불 시 할인받은 전체 금액을 반환하셔야 합니다.');
   const y=S.dob&&2027-+S.dob.slice(0,4);w('dobw',y&&y!==S.age?`생년월일로는 ${AGE[y]?.[0]||'다른 학년'}입니다. 위에서 고른 학년(${AGE[S.age][0]})이 맞는지 확인해 주세요.`:'')}
 const save=()=>window.claude?.hot?.snapshot?.(()=>({S}));
-function draw(){const a=document.activeElement,fid=/^(go|at|kind)-/.test(a?.id||'')&&a.id,k=a?.dataset?.c&&[a.dataset.c,a.dataset.i,!!a.closest('#list')];table();list();planView();bill();checks();save();
-  if(k)document.querySelector(`${k[2]?'#list':'#tt'} [data-c="${k[0]}"][data-i="${k[1]}"]`)?.focus({preventScroll:true});if(fid)$(fid)?.focus({preventScroll:true});}
+function draw(){const a=document.activeElement,cq=a?.dataset?.care&&`#tt [data-care="${a.dataset.care}"][data-k="${a.dataset.k}"][data-j="${a.dataset.j}"]`,fid=/^go-/.test(a?.id||'')&&a.id,k=a?.dataset?.c&&[a.dataset.c,a.dataset.i,!!a.closest('#list')];table();list();planView();bill();checks();save();
+  if(k)document.querySelector(`${k[2]?'#list':'#tt'} [data-c="${k[0]}"][data-i="${k[1]}"]`)?.focus({preventScroll:true});if(fid)$(fid)?.focus({preventScroll:true});if(cq)document.querySelector(cq)?.focus({preventScroll:true});}
 function init(){seg('ages',openAges().map(k=>[k,...AGE[k]]),'age',1);seg('starts',RULE.months.map(m=>[m,m+'월']),'start',1);
   seg('org',[['kg','향기로운유치원'],['dc','향기로운어린이집'],['el','초등학교'],['etc','기타 기관']],'org');seg('work',[['yes','예'],['no','아니요']],'work');seg('sib',[['no','해당 없음'],['yes','신청']],'sib');seg('ref',[['no','해당 없음'],['yes','신청']],'ref');
   seg('term',[['1','매월 등록'],['3','3개월 (5%)'],['6','6개월 이상 (10%)']],'term');seg('same',[['yes','네, 같습니다'],['no','아니요, 다릅니다']],'same');seg('sex',[['남','남'],['여','여']],'sex');
@@ -378,13 +377,14 @@ function init(){seg('ages',openAges().map(k=>[k,...AGE[k]]),'age',1);seg('starts
 $('rnote').innerHTML=RNOTE;$('key').innerHTML=Object.entries(CAT).map(([k,v])=>`<li><i class="${k}"></i>${v}</li>`).join('');
 FIELDS.forEach(f=>$(f).addEventListener('input',e=>{let v=e.target.value.trim();if(f==='tel'||f==='tel2'){const n=v.replace(/\D/g,'').slice(0,11);v=n.length>7?`${n.slice(0,3)}-${n.slice(3,-4)}-${n.slice(-4)}`:n;e.target.value=v}S[f]=v;bill();checks();save()}));
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.c){const q=byId(b.dataset.c).s[+b.dataset.i];if(isFull(b.dataset.c,q[0],q[1])&&!(S.sel[b.dataset.c]||[]).includes(+b.dataset.i))return say(CLOSED+' 다른 시간을 골라 주세요.');const was=plan(S),m=toggle(S,b.dataset.c,+b.dataset.i),on=(S.sel[b.dataset.c]||[]).includes(+b.dataset.i);say(m||tidy(S,was)||(on?left(b.dataset.c,q[0],q[1]):''));draw()}
+  if(b.dataset.care)careClick(b.dataset.care,b.dataset.k,+b.dataset.j);
+  else if(b.dataset.c){const q=byId(b.dataset.c).s[+b.dataset.i];if(isFull(b.dataset.c,q[0],q[1])&&!(S.sel[b.dataset.c]||[]).includes(+b.dataset.i))return say(CLOSED+' 다른 시간을 골라 주세요.');const was=plan(S),m=toggle(S,b.dataset.c,+b.dataset.i),on=(S.sel[b.dataset.c]||[]).includes(+b.dataset.i);say(m||tidy(S,was)||(on?left(b.dataset.c,q[0],q[1]):''));draw()}
   
   else if(b.dataset.rm){const was=plan(S);delete S.sel[b.dataset.rm];say(tidy(S,was));draw()}
   else if(b.id==='bt'){if(innerWidth<=960){openBill=!openBill;bill();$('bt').focus()}}
   else if(b.id==='clear'){S=blank();$('c1').checked=$('c2').checked=$('c3').checked=false;gowShow([]);init();$('ages').scrollIntoView({block:'center'})}
   else if(b.dataset.pay)submit(b.dataset.pay);else if(b.id==='gopay'){openBill=false;bill();gowShow(missing(''));$('payt').scrollIntoView({behavior:'smooth'})}else if(b.dataset.go){const t=$(b.dataset.go),f=t.matches('input')?t:t.querySelector('input');t.scrollIntoView({block:t.offsetHeight>innerHeight*.7?'start':'center'});f?.focus({preventScroll:true})}else if(b.id==='send')send();else if(b.id==='copyacc')copyAcc();else if(b.id==='kprint')print();else if(b.id==='kidagain'){kidOn();$('dlg').innerHTML=kidBox()+'<button class="go" id="close" style="margin-top:14px">닫기</button>';$('dlg').showModal()}else if(b.id==='close')$('dlg').close()});
-document.addEventListener('change',e=>{const g=e.target.dataset||{};if(e.target.name==='come'){S.come=e.target.value;draw();$('come-'+S.come).focus({preventScroll:true})}else if(g.go||g.at||g.kind){const x=plan(S).find(p=>p.d===(g.go||g.at||g.kind)),v=e.target.value;if(g.go)setDay(g.go,v==='walk'?0:+v[1],v==='walk');else if(g.at)setDay(g.at,+v,true);else S.care[g.kind]=v;draw();$(e.target.id)?.focus({preventScroll:true})}else if(e.target.id==='c4'){S.rideOk=e.target.checked?rideKey(S):'';save()}});
+document.addEventListener('change',e=>{const g=e.target.dataset||{};if(e.target.name==='come'){S.come=e.target.value;draw();$('come-'+S.come).focus({preventScroll:true})}else if(g.goDay){if(e.target.value==='walk')S.walk[g.goDay]=1;else delete S.walk[g.goDay];draw();$(e.target.id)?.focus({preventScroll:true})}else if(e.target.id==='c4'){S.rideOk=e.target.checked?rideKey(S):'';save()}});
 function payload(){const r=calc(S),o={};['age','start','org','work','come','sib','ref','term','sex','pay','same',...FIELDS].forEach(k=>o[k]=S[k]||'');
   return{...o,care:S.care,hrs:S.hrs,walk:S.walk,sel:Object.fromEntries(Object.entries(S.sel).filter(([,v])=>v.length).map(([id,v])=>[id,v.map(i=>byId(id).s[i].slice(0,2).join(' '))])),c1:$('c1').checked,c2:$('c2').checked,c3:$('c3').checked,rideOk:true,first:r.first,next:r.next}}
 /* 아이에게 출력해 줄 시간표: 이름, 과목, 시간, 강의실만 넣고 연락처와 금액은 넣지 않습니다 */
@@ -406,7 +406,6 @@ function send(){const b=$('send'),fail=t=>{b.disabled=false;b.textContent=SENDT;
 /* 빠진 내용: [안내, 그 칸의 id]. 누르면 그 칸으로 갑니다 */
 function missing(pay){const r=calc(S),m=[],add=(t,id)=>m.push([t,id]);if(!r.ns)add('과목','time');r.part.forEach(x=>add(`${x.c.n} ${x.ask}`,'time'));closed().forEach(x=>add(`${x} 수강신청 마감 (빼고 다른 시간 선택)`,'time'));
   if(!S.org)add('지금 다니는 기관','home');else if(!S.cls)add(S.org==='kg'||S.org==='dc'?'이용 반 이름':S.org==='el'?'학교 이름':'기관 이름','cls');
-  r.P.forEach(x=>S.pick[x.d]||add(`${x.d}요일 하원 방법`,'pd-'+x.d));
   if((S.addr||'').length<5)add('집 주소','addr');if(needAddr(r)){if(!S.same)add('차량 하원 장소가 집 주소와 같은지','same');else if(S.same==='no'&&(S.drop||'').length<2)add('차량 하원 장소','drop')}
   if(r.P.length&&S.rideOk!==rideKey(S))add('등원·하원 확인 (체크)','c4');
   if(S.sib==='yes'&&!(S.sibn&&S.sibb))add('형제·자매 정보',S.sibn?'sibb':'sibn');if(S.ref==='yes'&&!(S.ref1||S.ref2))add('추천인 이름','ref1');
