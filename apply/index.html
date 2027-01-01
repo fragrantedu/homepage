@@ -285,14 +285,16 @@ const left=(id,d,t)=>{const q=seat(id,d,t),n=q?q[1]-q[0]:99;return n>0&&n<=FEW?`
 const seatNote=(id,d,t)=>isFull(id,d,t)?'<small class="shut">현재 마감되었습니다</small>':left(id,d,t)?`<small class="few">${left(id,d,t)}</small>`:'';
 /* 결제 방식별 안내. 입금 계좌는 구글시트 설정 탭에서 가져옵니다 */
 const BANK=live?BOOT.bank||'':'국민은행 000-000-000000 예금주';
+/* 현금영수증 공지. 시트 설정 탭의 '현금영수증 안내'가 있으면 그 글을 보여 줍니다. */
+const RNOTE=(t=>t?`<p>${esc(t)}</p>`:'')(live&&BOOT.rcpNote!==undefined?BOOT.rcpNote:'현금영수증은 시스템 등록 작업으로 1월 4일(월) 이후 한꺼번에 발행해 드립니다. 양해 부탁드립니다.');
 /* 송금 화면: 토스는 은행 이름을 '국민'처럼 줄여 적어야 알아듣습니다. 토스 앱은 휴대폰에만 있어 PC에서는 단추를 숨깁니다. */
 const ACC=(()=>{const m=BANK.match(/^\s*(\S+)\s+([\d-]+)\s*(.*)$/);return m?{bank:m[1],no:m[2],who:m[3]}:null})();
 const PHONE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const sendHtml=(amt,m)=>{if(!ACC)return payHtml('현금 입금');const t='supertoss://send?bank='+encodeURIComponent(ACC.bank.replace(/^KB/i,'').replace(/은행$/,''))+'&accountNo='+ACC.no.replace(/\D/g,'')+'&amount='+amt+'&origin=qr';
-  return`<dl><dt>보낼 금액</dt><dd><b>${won(amt)}</b><br>${m}월 납부금액</dd><dt>받는 계좌</dt><dd>${esc(ACC.bank)} ${esc(ACC.who)}<br><b id="accno">${esc(ACC.no)}</b></dd></dl><div class="sendbtns"><button type="button" id="copyacc">계좌번호 복사</button>${PHONE?`<a href="${esc(t)}">토스로 보내기</a>`:''}</div><p id="copied" role="status"></p><p>${PHONE?'토스를 쓰지 않으시면 계좌번호를 복사해 쓰시는 은행 앱에서 보내 주세요.':'계좌번호를 복사해 쓰시는 은행 앱이나 인터넷뱅킹에서 보내 주세요.'} 보내는 분 이름에는 아이 이름을 적어 주세요.</p><p>현금영수증은 일괄 처리됩니다.</p>`};
+  return`<dl><dt>보낼 금액</dt><dd><b>${won(amt)}</b><br>${m}월 납부금액</dd><dt>받는 계좌</dt><dd>${esc(ACC.bank)} ${esc(ACC.who)}<br><b id="accno">${esc(ACC.no)}</b></dd></dl><div class="sendbtns"><button type="button" id="copyacc">계좌번호 복사</button>${PHONE?`<a href="${esc(t)}">토스로 보내기</a>`:''}</div><p id="copied" role="status"></p><p>${PHONE?'토스를 쓰지 않으시면 계좌번호를 복사해 쓰시는 은행 앱에서 보내 주세요.':'계좌번호를 복사해 쓰시는 은행 앱이나 인터넷뱅킹에서 보내 주세요.'} 보내는 분 이름에는 아이 이름을 적어 주세요.</p>${RNOTE}`};
 async function copyAcc(){let ok=false;const el=$('accno');try{await navigator.clipboard.writeText(ACC.no);ok=true}catch(e){const g=getSelection(),q=document.createRange();q.selectNodeContents(el);g.removeAllRanges();g.addRange(q);try{ok=document.execCommand('copy')}catch(x){}}
   $('copied').textContent=ok?'계좌번호를 복사했습니다.':'복사하지 못했습니다. 계좌번호를 길게 눌러 복사해 주세요.'}
-const payHtml=p=>p==='카드결제'?'<p>시스템상 제약으로 카드결제를 원하실 경우, 문자로 결제링크를 보내드립니다.</p><p>아직 시스템 연동이 되지 않아, 몇 시간 단위로 확인 후 보내드리는 점을 양해 부탁드립니다.</p>':p==='현금 입금'?`<p>${BANK?`입금 계좌: <b>${esc(BANK)}</b>`:'입금 계좌는 문자로 안내해 드립니다.'}</p>${ACC?'<p>신청을 마치면 바로 송금하실 수 있는 화면이 나옵니다.</p>':''}<p>현금영수증은 일괄 처리됩니다.</p>`:'';
+const payHtml=p=>p==='카드결제'?'<p>시스템상 제약으로 카드결제를 원하실 경우, 문자로 결제링크를 보내드립니다.</p><p>아직 시스템 연동이 되지 않아, 몇 시간 단위로 확인 후 보내드리는 점을 양해 부탁드립니다.</p>':p==='현금 입금'?`<p>${BANK?`입금 계좌: <b>${esc(BANK)}</b>`:'입금 계좌는 문자로 안내해 드립니다.'}</p>${ACC?'<p>신청을 마치면 바로 송금하실 수 있는 화면이 나옵니다.</p>':''}${RNOTE}`:'';
 const rcpNo=()=>(S.rcp||'').replace(/\D/g,''),rcpOk=()=>S.pay!=='현금 입금'||!S.rcp||/^(01\d{8,9}|[1-9]\d{9})$/.test(rcpNo());
 /* 고른 강좌 가운데 그사이 마감된 것 */
 const closed=()=>plan(S).flatMap(x=>[...x.ss.filter(y=>isFull(y.c.id,x.d,y.t)).map(y=>`${x.d} ${y.t} ${y.c.n}`),...x.ss.filter(y=>ended(y.c,S)).map(y=>`${x.d} ${y.t} ${y.c.n}`),...(x.care&&isFull(x.care,x.d,CARE.time)?[`${x.d} ${CARE.time} ${CARE[x.care].n}`]:[])]);
