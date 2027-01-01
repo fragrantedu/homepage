@@ -139,6 +139,7 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='7abab7c4de'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
