@@ -31,6 +31,8 @@ fieldset{border:0;margin:0;padding:0}legend,.lab{font-weight:700;padding:0;margi
 .seg label{position:relative}.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .seg span{display:block;min-height:44px;padding:6px 14px;border-radius:12px;background:#ffffff;border:1.5px solid var(--line);text-align:center;line-height:1.25;color:var(--ink)}
 .seg small{display:block;font-size:13px;color:var(--sub)}.seg .one{padding-block:10px}
+.agen{margin:0 0 12px;padding:12px 16px;border-radius:12px;background:#ffe08a;color:#2b2413;font-size:17px;line-height:1.45;word-break:keep-all;max-width:640px}.agen b,.agen span{display:block}.agen span{font-size:16px;font-weight:700;color:#a8341d}
+#ages small{font-size:15px;font-weight:700;color:var(--ink)}#ages input:checked+span small{color:#fff}
 .seg input:checked+span{background:var(--coral);border-color:var(--coral);color:#fff}.seg input:checked+span small{color:#fff}
 .seg input:focus-visible+span{outline:3px solid #ffcf5c;outline-offset:2px}
 .main{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:28px;align-items:start}
@@ -86,7 +88,7 @@ body{padding-bottom:104px}}
 <div class="waitbox" id="wait" hidden></div>
 <div class="demo" id="demo"><div class="in"><span id="demot">시안입니다. 7세 아이가 과목을 고른 상태를 예시로 넣었고, 신청해도 저장되지 않습니다. 입금 계좌도 예시이고, 금액은 확정 전입니다.</span><button id="clear">비우고 처음부터 해보기</button></div></div>
 <header class="band"><div class="in"><h1>향기로운어학원 수강신청</h1><p>과목을 고르면 할인과 차량비가 반영된 월 납부금액이 바로 계산됩니다.</p>
-<div class="pick"><fieldset><legend>아이 학년 (2027년 1월 기준)</legend><div class="seg" id="ages"></div></fieldset>
+<div class="pick"><fieldset><legend>아이 학년 (2027년 1월 기준)</legend><p class="agen"><b>해가 바뀌어도 1,2월까지는 년생 기준으로 4세, 5세를 보시면 됩니다.</b><span>(내 자녀의 출생 년도 중심으로 나이를 선택해주세요)</span></p><div class="seg" id="ages"></div></fieldset>
 <fieldset><legend>수업 시작</legend><div class="seg" id="starts"></div></fieldset></div></div></header>
 <div class="band"><div class="in main"><main>
 <section id="home"><h2>우리 아이 기본 정보</h2><div class="box"><h3>지금 다니는 기관</h3><div class="seg" id="org"></div><div class="f" id="orgf" hidden><label><span class="lab" id="clsl">이용 반 이름</span><input id="cls" autocomplete="off"></label></div></div>
@@ -138,7 +140,7 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='0de782750a'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='e207b131b6'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
