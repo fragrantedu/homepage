@@ -104,7 +104,7 @@ body{padding-bottom:104px}}
 <div id="addrf"><h3 style="margin-top:16px">차량 하원 장소와 집 주소가 같습니까?</h3><div class="seg" id="same"></div><div class="f" id="dropf" hidden style="grid-template-columns:1fr"><label><span class="lab">차량 하원 장소 (한 곳)</span><input id="drop" autocomplete="off" maxlength="80" placeholder="예: 미사역 5번 출구, ㅇㅇ아파트 정문"></label></div>
 <p><b>차량은 한 곳의 주소로만 이용하실 수 있습니다.</b> 개원 초기라 요일마다 다른 곳으로는 모셔다드리기 어려운 점 양해 부탁드립니다.</p></div></div>
 <label class="ok" id="rok"><input type="checkbox" id="c4"><span><b>등원 방법, 요일별 하원 시각과 방법, 하원 장소를 모두 확인했으며, 한 달 동안 바꿀 수 없다는 것을 알고 있습니다. (필수)</b></span></label>
-<p>차량비는 월 금액이고 등원하는 날수에 따라 주1회 35,000원, 주2회 30,000원, 주3회 20,000원, 주4회 15,000원이고 주5회 등원은 무료입니다. 유치원·어린이집 원아는 학원에서 집으로 가는 하원 편도, 초등학생은 학교에서 학원으로 오는 등원까지 왕복 요금입니다. 일부 요일만 차량을 타셔도 등원하는 날수에 따른 금액이고, 등원과 하원 모두 차량을 하루도 타지 않으시면 없습니다.</p></section>
+<p><span id="busp"></span> 유치원·어린이집 원아는 학원에서 집으로 가는 하원 편도, 초등학생은 학교에서 학원으로 오는 등원까지 왕복 요금입니다. 일부 요일만 차량을 타셔도 <span id="busq"></span>에 따른 금액이고, 등원과 하원 모두 차량을 하루도 타지 않으시면 없습니다.</p></section>
 <section id="disc"><h2>할인</h2><p>일주일에 듣는 수업이 모두 2회면 3%, 3회 이상이면 10%, 주5일 등원이면 20% 할인이 자동으로 들어갑니다. 여러 과목을 들으면 횟수를 모두 더합니다. 아래는 해당하는 것만 골라 주세요. 학원에서 확인한 뒤 확정됩니다.</p>
 <div class="box"><h3>졸업생, 재원생 할인 8%</h3><p>재원생은 위에서 향기로운유치원이나 향기로운어린이집을 고르고 반 이름을 적으시면 자동으로 적용됩니다.</p><p id="gradt"></p><p><b>확인이 되지 않으면, 추가비용을 결제하셔야 합니다.</b></p><div class="seg" id="grad"></div><div class="f" id="gradf" hidden><label><span class="lab">졸업년도</span><input id="grady" inputmode="numeric" maxlength="4" placeholder="예: 2026" autocomplete="off"></label><label><span class="lab">아이 이름</span><input id="gradn" autocomplete="off"></label><label><span class="lab">졸업 당시 반 이름</span><input id="gradc" autocomplete="off"></label></div><p class="warn" id="orgw"></p></div>
 <div class="box"><h3>형제할인 5%</h3><p>형제·자매가 향기로운어학원에 함께 다니는 경우입니다.</p><p><b>형제가 확인되지 않으면 차후 추가 결제하셔야 합니다. 정확한 정보를 알려주시면 감사하겠습니다.</b></p><div class="seg" id="sib"></div><div class="f" id="sibf" hidden><label><span class="lab">형제·자매 이름</span><input id="sibn" autocomplete="off"></label><label><span class="lab">형제·자매 생년월일</span><input id="sibb" type="date" min="2010-01-01" max="2026-12-31"></label></div><p class="warn" id="sibw"></p></div>
@@ -140,7 +140,7 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='bff6949317'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='56a27e9ec9'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
@@ -150,7 +150,7 @@ const DATA_VER='2027-01-01-4';
 const RULE={max:20,cnt2:3,cnt3:10,five:20,org:8,term3:5,term6:10,sib:5,ref:5,
   months:[1],           /* 신청받는 시작 월. 이 달에 여는 수업만 보입니다 */
   discountMaterials:true, /* 재료비에도 할인을 적용할지 */
-  bus:[0,35000,30000,20000,15000,0]}; /* 등원 일수별 월 차량비 (주0~5회) */
+  busBy:'sub',bus:[0,35000,30000,20000,15000,0]}; /* 듣는 과목 수별 월 차량비 (0~5과목 이상). 한 과목을 여러 번 들어도 1과목. busBy가 'day'면 v19까지의 등원 일수 기준 */
 /* 돌봄·코칭: 그날 마지막 수업이 끝난 바로 다음부터 하루 2시간까지, 7:30을 넘지 않음 (4:30·5:30 수업이 더 열릴 때까지 임시 기준) */
 const CARE={times:['4:30','5:30','6:30'],most:2,
   free:{3:1,4:2,5:3},   /* 주당 등원일수 → 주당 무료 시간 */
@@ -166,14 +166,14 @@ let CLASSES=[
 {id:'links',c:'eng',n:'링스 영어뮤지컬',d:'춤, 노래, 연기로 키우는 자신감과 발표력',price:rep([4,5,6,7,8,9,10],{1:[E1,0]}),
  s:[['월','3:30',[6,7],1,99,0,8],['화','3:30',[8,9,10],1,99,0,10],['금','3:30',[4,5],1,99,0,6]]},
 {id:'pyp',c:'eng',n:'PYP영어',d:'영어 원서 독서와 영어 발표',price:rep([4,5,6,7,8,9,10],{1:[E1,0]}),
- s:[['화','3:30',[4,5],1,99,0,6],['화','4:30',[6],1,99,0,8],['금','4:30',[6],1,99,0,8],['목','4:30',[7],1,99,0,10],['금','3:30',[7],1,99,0,10],['목','3:30',[8,9,10],1,99,0,10]]},
+ s:[['화','3:30',[4,5],1,99,0,6],['화','4:30',[6],1,99,0,8],['금','4:30',[6],1,99,0,8],['목','3:30',[7],1,99,0,10],['금','3:30',[7],1,99,0,10],['목','4:30',[8,9,10],1,99,0,10]]},
 {id:'job',c:'eng',n:'원어민 직업체험',d:'원어민 선생님과 하는 직업체험',price:rep([5,6,7,8,9,10],{1:[E1,0]}),
- s:[['수','4:30',[5,6],1,99,0,8],['수','3:30',[7,8],1,99,0,10],['목','3:30',[8,9,10],1,99,0,10]]},
+ s:[['수','3:30',[5,6],1,99,0,8],['수','4:30',[7,8],1,99,0,10],['목','3:30',[8,9,10],1,99,0,10]]},
 {id:'jobk',c:'eng',n:'한국인 직업체험 (영어)',d:'한국인 선생님과 영어로 하는 직업체험',ages:'6세~초3',soon:'시간 추후 안내',price:rep([6,7,8,9,10],{1:[E1,0]}),s:[]},
 {id:'sem',c:'math',n:'대치동 셈수학',d:'연산 수학',price:rep([6,7],B3),
  s:['월','화','목','금'].map(d=>[d,'3:30',[6,7],1,99,0,8])},
 {id:'meta',c:'math',n:'메타수학',d:'사고력 수학',price:rep([4,5,6,7],B2),
- s:[['수','3:30',[4,5],1,99,0,6],['목','4:30',[4,5],1,99,0,6],['수','4:30',[6],1,99,0,8],['금','3:30',[6],1,99,0,8],['목','3:30',[7],1,99,0,10],['금','4:30',[7],1,99,0,10]]},
+ s:[['수','4:30',[4,5],1,99,0,6],['금','4:30',[4,5],1,99,0,6],['목','3:30',[6],1,99,0,8],['금','3:30',[6],1,99,0,8],['수','3:30',[7],1,99,0,10],['목','4:30',[7],1,99,0,10]]},
 {id:'facto',c:'math',n:'플레이팩토',d:'교구를 통한 놀이수학',price:{6:{1:[79700,24000]},7:{1:[79700,20400]}},s:[['목','6:30',[6],1,99,0,8],['목','5:30',[7],1,99,0,10]]},
 {id:'han',c:'kor',n:'메타국어 (한글)',d:'사고력 한글',price:{...rep([6,7],{1:[79700,0],2:[168300,0]}),...rep([8,9,10],B1)},
  s:[['화','3:30',[6,7],1,99,0,8],['금','3:30',[6,7],1,99,0,8],['수','3:30',[8,9,10],1,99,0,10]]},
@@ -181,16 +181,16 @@ let CLASSES=[
 {id:'speech',c:'kor',n:'맛있는 스피치',d:'발표력',price:rep([6,7,8,9],B1),
  s:[['수','3:30',[6,7],1,99,0,8],['화','3:30',[8,9],1,99,0,10]]},
 {id:'pypk',c:'kor',n:'PYP국어',d:'한글 독서와 한글 발표',price:rep([4,5,6,7],B1),
- s:[['월','4:30',[4,5],1,99,0,6],['목','4:30',[6],1,99,0,8],['화','4:30',[7],1,99,0,10]]},
+ s:[['화','4:30',[4,5],1,99,0,6],['월','4:30',[6],1,99,0,8],['목','4:30',[7],1,99,0,10]]},
 {id:'pai',c:'exp',n:'파이보츠 코딩',d:'손으로 움직이는 코딩',price:rep([7,8,9],{1:[79700,30600]}),s:[['수','3:30',[7,8],1,99,0,10],['월','3:30',[8,9],1,99,0,10]]},
 {id:'pe',c:'gym',n:'영어 체육',d:'재키 선생님과 영어로 하는 체육',price:rep([5,6,7,8],{1:[E1,0]}),s:[['목','5:30',[5,6],1,2,0,8],['목','6:30',[7,8],1,2,0,10]]},
 {id:'tkd',c:'gym',n:'영어 태권도',d:'벤 선생님과 영어로 하는 태권도',price:rep([5,6,7,8,9],{1:[E1,0]}),s:[['수','4:30',[5,6,7],1,2,0,8],['수','3:30',[8],1,2,0,10],['수','3:30',[9],2,2,0,10]]},
 {id:'soc',c:'gym',n:'영어 축구',d:'마이크 선생님과 영어로 하는 축구',price:rep([5,6,7,8],{1:[E1,0]}),s:[['목','3:30',[7,8],1,99,0,10],['목','4:30',[5,6],1,99,0,8]]},
-{id:'rhy',c:'gym',n:'영어 리듬트레이닝',d:'쏘니 선생님과 하는 리듬 운동',price:rep([5,6,7,8,9,10],{1:[E1,0]}),s:[['화','3:30',[8,9,10],1,99,0,12],['화','4:30',[5,6],1,99,0,8],['화','5:30',[6,7],1,99,0,10]]},
+{id:'rhy',c:'gym',n:'영어 리듬트레이닝',d:'쏘니 선생님과 하는 리듬 운동',price:rep([5,6,7,8,9,10],{1:[E1,0]}),s:[['화','4:30',[8,9,10],1,99,0,12],['화','3:30',[5,6],1,99,0,8],['화','5:30',[6,7],1,99,0,10]]},
 /* jan: 1월 금액이 한 달 금액의 몇 %인지, janText: 1월 수업일, note: 학부모님께 보여 줄 안내 */
 {id:'cook',c:'exp',n:'아이쿡요리(영어)',d:'영어로 배우는 주제 요리',jan:50,until:'2027-01-07',janText:'1월은 22일, 29일 두 번',note:'요리 재료는 수업 2주 전에 신청하는 것이 업체의 규칙으로 되어 있어, 1월은 1월 22일과 1월 29일 두 번만 수업이 진행되고 그에 따라 가격은 절반으로 책정되었습니다.',price:{...rep([6,7],{1:[E1,80000]}),...rep([8,9,10],{1:[E1,68000]})},s:[['금','4:30',[6,7],1,99,0,8],['금','2:30',[8,9],1,99,0,10],['금','3:30',[9,10],1,99,0,10]]},
 /* 2월 이후에 여는 수업: 신청받는 시작 월에 2나 3을 넣으면 나타납니다 */
-{id:'dance',c:'gym',n:'영어 방송댄스',d:'지니 선생님과 배우는 K-Pop 댄스',price:rep([5,6,7,8,9,10],{1:[E1,0]}),s:[['월','4:30',[5,6],2,99,0,8],['월','5:30',[7],2,99,0,10],['월','3:30',[8,9,10],2,99,0,10]]},
+{id:'dance',c:'gym',n:'영어 방송댄스',d:'지니 선생님과 배우는 K-Pop 댄스',price:rep([5,6,7,8,9,10],{1:[E1,0]}),s:[['월','3:30',[5,6],2,99,0,8],['월','5:30',[7],2,99,0,10],['월','4:30',[8,9,10],2,99,0,10]]},
 {id:'ballet',c:'gym',n:'발레',d:'영어로 하는 발레',ages:'추후 안내',soon:'시간 추후 안내',from:3,price:{},s:[]},
 {id:'read',c:'eng',n:'파닉스·원서리딩',d:'어학원 영어 과정',ages:'추후 안내',soon:'2월 개강 예정',from:2,price:{},s:[]},
 {id:'march',c:'eng',n:'K-English·Pre-IB·TBL',d:'어학원 영어 과정',ages:'추후 안내',soon:'3월 개강 예정',from:3,price:{},s:[]}];
@@ -204,7 +204,7 @@ const onceDay=(c,S)=>(ONCE[c.id]||{})[S.age]||'';
 const AGE={4:['4세','2023년생'],5:['5세','2022년생'],6:['6세','2021년생'],7:['7세','2020년생'],8:['초1','2019년생'],9:['초2','2018년생'],10:['초3','2017년생']};
 const CAT={eng:'영어',math:'수학',kor:'국어·발표',exp:'요리·코딩',gym:'영어 신체활동 (강당)'},DAYS=['월','화','수','목','금'];
 /* 시트에 연결된 신청 페이지에서는 수업·금액·규칙을 시트 값으로 바꿉니다 */
-function useConfig(b){CLASSES=b.classes;Object.assign(RULE,b.rule);RULE.months=b.months;CARE.free=b.free;CARE.extra=b.over.fee;CARE.weeks=b.over.weeks;CARE.care.cap=b.cap.care;CARE.coach.cap=b.cap.coach}
+function useConfig(b){CLASSES=b.classes;Object.assign(RULE,b.rule);RULE.busBy=b.rule.busBy||'day';RULE.months=b.months;CARE.free=b.free;CARE.extra=b.over.fee;CARE.weeks=b.over.weeks;CARE.care.cap=b.cap.care;CARE.coach.cap=b.cap.coach}
 /* 신청받는 달에 여는 수업만 보여 줍니다 */
 const shown=c=>c.s.length?c.s.some(x=>RULE.months.some(m=>open_(x,m))):RULE.months.some(m=>m>=(c.from||1));
 const openAges=()=>Object.keys(AGE).map(Number).filter(a=>CLASSES.some(c=>c.s.some(x=>x[2].includes(a)&&RULE.months.some(m=>open_(x,m)))));
@@ -240,10 +240,10 @@ function calc(S){
   const raw=(cand[0]?cand[0][1]:0)+extra.reduce((a,x)=>a+x[1],0),raw2=raw+(S.term==='6'?RULE.term6:0);
   const r1=Math.min(RULE.max,raw),r2=Math.min(RULE.max,raw2),off=(x,t)=>Math.floor(t*x/100/10)*10;
   const P=plan(S),ride=P.filter(x=>x.ride==='bus');
-  const cb=comeBus(S),bus=!(ride.length||cb)||!ns?0:RULE.bus[nd]||0;
+  const cb=comeBus(S),busN=RULE.busBy==='sub'?Math.min(ns,5):nd,bus=!(ride.length||cb)||!ns?0:RULE.bus[busN]||0;
   const free=CARE.free[nd]||0,used=P.reduce((a,x)=>a+x.hrs,0),overH=Math.max(0,used-free),over=overH*(CARE.extra||0)*CARE.weeks;
   const d1=off(r1,target1),d2=off(r2,target);
-  return{items,nd,ns,cnt,base,base1,cand,extra,raw,raw2,r1,r2,d1,d2,bus,P,ride,cb,free,used,overH,over,first:base1-d1+bus+over,next:base-d2+bus+over,tbd:items.filter(x=>x.ok&&!x.p),part:items.filter(x=>!x.ok)}}
+  return{items,nd,ns,busN,cnt,base,base1,cand,extra,raw,raw2,r1,r2,d1,d2,bus,P,ride,cb,free,used,overH,over,first:base1-d1+bus+over,next:base-d2+bus+over,tbd:items.filter(x=>x.ok&&!x.p),part:items.filter(x=>!x.ok)}}
 /* 등원: 유치원·어린이집에서 오는 차량은 차량비에 넣지 않고(하원 편도), 학교나 집에서 오는 차량은 넣습니다(왕복) */
 /* 졸업생 할인: 졸업년도, 아이 이름, 졸업 당시 반 이름을 모두 적어야 적용됩니다 */
 const isGrad=S=>(S.org==='el'||S.org==='etc')&&(S.grad==='kg'||S.grad==='dc');
@@ -342,7 +342,8 @@ function table(){const r=calc(S),all=[...CLASSES.flatMap(c=>sessions(c,S).map(x=
 const kindsFor=(x,h)=>careWhy(S,x.d)||h>x.maxH?[]:CARE.kinds(S.age).filter(k=>CARE.times.slice(CARE.times.indexOf(x.careAt)).slice(0,h).every(t=>x.care===k&&x.slots.includes(t)||!isFull(k,x.d,t)));
 /* h시간으로 바꾸면 한 달 초과 요금이 얼마나 달라지는지 */
 const moreFee=(r,x,h)=>{const o=n=>Math.max(0,n-r.free)*(CARE.extra||0)*CARE.weeks;return o(r.used-x.hrs+h)-o(r.used-x.hrs)};
-function planView(){const r=calc(S),T=CARE.free;
+function planView(){const r=calc(S),T=CARE.free,sub=RULE.busBy==='sub',u=n=>sub?`${n}과목`:`주${n}회`;
+  $('busq').textContent=sub?'듣는 과목 수':'등원하는 날수';$('busp').textContent=`차량비는 월 금액이고 ${sub?'듣는 과목 수':'등원하는 날수'}에 따라 ${[1,2,3,4].map(n=>`${u(n)} ${won(RULE.bus[n])}`).join(', ')}이고 ${sub?'5과목 이상은 없습니다. 한 과목을 일주일에 여러 번 들어도 1과목으로 셉니다.':'주5회 등원은 무료입니다.'}`;
   $('come').innerHTML=comes(S).map(([v,t])=>`<label><input type="radio" name="come" id="come-${v}" value="${v}"${come(S)===v?' checked':''}><span class="one">${t}</span></label>`).join('');
   $('comew').textContent=(come(S)==='walk'?'직접 등원하면 하원 차량을 타는 경우에만 차량비가 있습니다.':comeBus(S)?'등원과 하원을 합친 왕복이 차량비에 포함됩니다. 하원을 직접 하셔도 등원 차량을 타면 차량비가 있습니다.':'등원 차량은 따로 받지 않고, 집으로 가는 하원 차량을 탈 때만 차량비가 있습니다.')+' 요일마다 다르면 기타 요청사항에 적어 주세요.';
   const later=careLater(S),names=CARE.kinds(S.age).map(k=>CARE[k].n).join('·');
@@ -369,7 +370,7 @@ function bill(){const r=calc(S),li=(a,b,k='',x='')=>`<li class="${k}"><span>${a}
     return li(`${x.c.n}<small>${x.ss.map(when).join(', ')}${x.p&&cut(x.c,S)<1?`<br>${x.c.janText}, ${S.start+1}월부터 월 ${won(x.sum)}`:''}${mar?`<br>3월부터 ${mar[0]} ${mar[1]}`:x.ss.some(s=>s[4]===2)?'<br>1~2월 시간표입니다. 3월 시간은 추후 안내':''}</small>`,x.ok?x.p?won(x.p1[0]+x.p1[1]):'안내 예정':`<span class="m">${x.ask}</span>`,'',`<button class="x" data-rm="${x.c.id}" aria-label="${x.c.n} 빼기">×</button>`)}).join('');
   const basic=r.cand[0];
   $('bill').className='bill'+(openBill?' open':'');
-  $('bill').innerHTML=`<button class="top" id="bt" aria-expanded="${openBill}"><span>${S.start}월 납부금액${r.tbd.length?' (금액 미정 과목 제외)':''}</span><b>${won(r.first)}</b><i class="more">${openBill?'접기 ▾':'자세히 ▴'}</i></button><div class="d">${r.items.length?`<ul>${items}</ul><hr><ul>${li(r.base1===r.base?'교육비 합계':`${S.start}월 교육비 합계`,won(r.base1),'sum')}${basic?li(`${basic[0]}<small>기본 할인 중 가장 큰 1개</small>`,`-${basic[1]}%`,'m'):''}${r.extra.map(x=>li(x[0],`-${x[1]}%`,'m')).join('')}${S.term==='6'?li(`6개월 이상 수강<small>${S.start+1}월부터 적용</small>`,`-${RULE.term6}%`,'m'):''}${r.r1?li(`할인액 (${r.r1}%)`,'-'+won(r.d1),'m sum'):''}${r.used?li(`돌봄·코칭<small>주 ${r.used}시간 (무료 ${r.free}시간)${r.over?`<br>초과 ${r.overH}시간 × ${won(CARE.extra)} × ${CARE.weeks}주`:''}</small>`,r.over?won(r.over):'무료'):''}${r.P.length?li(`차량비<small>${r.cb?comeText(S).replace(' 학원 차량',' 등원')+', ':''}${r.ride.length?`차량 하원 ${r.ride.map(x=>x.d).join('·')}`:'모두 보호자 하원'}</small>`,(r.ride.length||r.cb)&&r.nd===5?'무료':won(r.bus)):''}</ul><hr><ul>${li(`${S.start}월 (첫 달)`,won(r.first),'sum')}${li(`${S.start+1}월부터`,won(r.next),'sum')}</ul>${cap?`<p class="n">할인은 모두 합쳐 최대 ${RULE.max}%까지 적용됩니다.</p>`:''}<p class="n">주 ${r.nd}일 등원, 수업 주 ${r.cnt}회. 할인은 학원 확인 뒤 확정됩니다. 개원기념 할인은 1월 말까지입니다.</p>`:'<p class="off">시간표에서 과목을 고르면 금액이 나옵니다.</p>'}</div><button class="go" id="gopay">결제하기</button>`;
+  $('bill').innerHTML=`<button class="top" id="bt" aria-expanded="${openBill}"><span>${S.start}월 납부금액${r.tbd.length?' (금액 미정 과목 제외)':''}</span><b>${won(r.first)}</b><i class="more">${openBill?'접기 ▾':'자세히 ▴'}</i></button><div class="d">${r.items.length?`<ul>${items}</ul><hr><ul>${li(r.base1===r.base?'교육비 합계':`${S.start}월 교육비 합계`,won(r.base1),'sum')}${basic?li(`${basic[0]}<small>기본 할인 중 가장 큰 1개</small>`,`-${basic[1]}%`,'m'):''}${r.extra.map(x=>li(x[0],`-${x[1]}%`,'m')).join('')}${S.term==='6'?li(`6개월 이상 수강<small>${S.start+1}월부터 적용</small>`,`-${RULE.term6}%`,'m'):''}${r.r1?li(`할인액 (${r.r1}%)`,'-'+won(r.d1),'m sum'):''}${r.used?li(`돌봄·코칭<small>주 ${r.used}시간 (무료 ${r.free}시간)${r.over?`<br>초과 ${r.overH}시간 × ${won(CARE.extra)} × ${CARE.weeks}주`:''}</small>`,r.over?won(r.over):'무료'):''}${r.P.length?li(`차량비<small>${r.cb?comeText(S).replace(' 학원 차량',' 등원')+', ':''}${r.ride.length?`차량 하원 ${r.ride.map(x=>x.d).join('·')}`:'모두 보호자 하원'}${RULE.busBy==='sub'&&(r.ride.length||r.cb)&&r.ns?`<br>${r.ns}과목 수강 기준`:''}</small>`,(r.ride.length||r.cb)&&r.busN===5?'무료':won(r.bus)):''}</ul><hr><ul>${li(`${S.start}월 (첫 달)`,won(r.first),'sum')}${li(`${S.start+1}월부터`,won(r.next),'sum')}</ul>${cap?`<p class="n">할인은 모두 합쳐 최대 ${RULE.max}%까지 적용됩니다.</p>`:''}<p class="n">주 ${r.nd}일 등원, 수업 주 ${r.cnt}회. 할인은 학원 확인 뒤 확정됩니다. 개원기념 할인은 1월 말까지입니다.</p>`:'<p class="off">시간표에서 과목을 고르면 금액이 나옵니다.</p>'}</div><button class="go" id="gopay">결제하기</button>`;
   $('amt').innerHTML=r.ns?`${S.start}월 납부금액 <b>${won(r.first)}</b><small>${S.start+1}월부터 월 ${won(r.next)}</small>`:'시간표에서 과목을 먼저 골라 주세요.';
   return r}
 function checks(){const show=(id,on)=>$(id).hidden=!on,w=(id,t)=>$(id).textContent=t;
