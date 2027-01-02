@@ -140,7 +140,7 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='e2696d1ad0'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='f6f2326d18'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
@@ -164,7 +164,7 @@ const rep=(ages,p)=>Object.fromEntries(ages.map(a=>[a,p]));
 const E1=99800,B1={1:[79700,0]},B2={2:[168300,0]},B3={2:[168300,0],3:[292300,0]},B123={1:[79700,0],2:[168300,0],3:[292300,0]};
 let CLASSES=[
 {id:'links',c:'eng',n:'링스 영어뮤지컬',d:'춤, 노래, 연기로 키우는 자신감과 발표력',price:rep([4,5,6,7,8,9,10],{1:[E1,0]}),
- s:[['월','3:30',[6,7],1,99,0,8],['화','3:30',[8,9,10],1,99,0,10],['금','3:30',[4,5],1,99,0,6]]},
+ s:[['월','3:30',[4,5,6],1,99,0,8],['화','3:30',[8,9,10],1,99,0,10],['금','3:30',[4,5],1,99,0,6]]},
 {id:'pyp',c:'eng',n:'PYP영어',d:'영어 원서 독서와 영어 발표',price:rep([4,5,6,7,8,9,10],{1:[E1,0]}),
  s:[['화','3:30',[4,5],1,99,0,6],['화','4:30',[6],1,99,0,8],['금','4:30',[6],1,99,0,8],['목','3:30',[7],1,99,0,10],['금','3:30',[7],1,99,0,10],['목','4:30',[8,9,10],1,99,0,10]]},
 {id:'job',c:'eng',n:'원어민 직업체험(영어)',d:'원어민 선생님과 영어로 하는 직업체험',price:rep([5,6,7,8,9,10],{1:[E1,0]}),
