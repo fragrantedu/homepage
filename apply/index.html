@@ -140,7 +140,7 @@ body{padding-bottom:104px}}
 </main>
 <aside class="bill" id="bill" aria-label="월 납부금액"></aside></div></div>
 <div id="msg" role="status"></div><dialog id="dlg"></dialog><div id="kidprint" class="kid"></div>
-<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='b00425207d'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
+<script>fetch('ver.txt?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(v=>{v=v.trim();const q=new URLSearchParams(location.search);if(/^[0-9a-f]{10}$/.test(v)&&v!=='e2696d1ad0'&&q.get('v')!==v){q.set('v',v);location.replace(location.pathname+'?'+q)}}).catch(()=>{})</script>
 <script>
 /* ===== 자료 (2027-01-01 시간표2, 교습비 시트 기준) =====
    나이: 4~7세, 8=초1, 9=초2, 10=초3
@@ -167,7 +167,7 @@ let CLASSES=[
  s:[['월','3:30',[6,7],1,99,0,8],['화','3:30',[8,9,10],1,99,0,10],['금','3:30',[4,5],1,99,0,6]]},
 {id:'pyp',c:'eng',n:'PYP영어',d:'영어 원서 독서와 영어 발표',price:rep([4,5,6,7,8,9,10],{1:[E1,0]}),
  s:[['화','3:30',[4,5],1,99,0,6],['화','4:30',[6],1,99,0,8],['금','4:30',[6],1,99,0,8],['목','3:30',[7],1,99,0,10],['금','3:30',[7],1,99,0,10],['목','4:30',[8,9,10],1,99,0,10]]},
-{id:'job',c:'eng',n:'원어민 직업체험',d:'원어민 선생님과 하는 직업체험',price:rep([5,6,7,8,9,10],{1:[E1,0]}),
+{id:'job',c:'eng',n:'원어민 직업체험(영어)',d:'원어민 선생님과 영어로 하는 직업체험',price:rep([5,6,7,8,9,10],{1:[E1,0]}),
  s:[['수','3:30',[5,6],1,99,0,8],['수','4:30',[7,8],1,99,0,10],['목','3:30',[8,9,10],1,99,0,10]]},
 {id:'jobk',c:'eng',n:'한국인 직업체험 (영어)',d:'한국인 선생님과 영어로 하는 직업체험',ages:'6세~초3',soon:'시간 추후 안내',price:rep([6,7,8,9,10],{1:[E1,0]}),s:[]},
 {id:'sem',c:'math',n:'대치동 셈수학',d:'연산 수학',price:rep([6,7],B3),
